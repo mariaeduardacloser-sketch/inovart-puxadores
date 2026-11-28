@@ -38,3 +38,22 @@
 @keyframes intro-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(max-width:650px){.intro-topline,.intro-footer{left:6%;right:6%}.intro-topline{top:22px}.intro-footer{bottom:20px}.intro-door-frame{width:58vw;height:54vh;min-height:320px;transform:translate(5%,-7%)}.intro-copy{left:7%;right:7%;bottom:17%}.intro-copy h2{font-size:51px;letter-spacing:-3px}.intro-copy p{font-size:12px}.intro-macro{right:7%;top:16%;text-align:right}.intro-macro b{font-size:14px}.phase-2 .intro-scene{transform:translateX(24%) scale(1.2)}.phase-3 .intro-scene{transform:translateX(43%) scale(1.25)}}
 @media(prefers-reduced-motion:reduce){.cinematic-intro{animation:none}.intro-copy{opacity:1;transform:none}.intro-scene{opacity:.2}.intro-door{transform:rotateY(-55deg)}}
+
+
+/* Real footage intro — replaces the synthetic CSS door scene */
+.cinematic-footage{background:#101820;color:#fff;animation:intro-exit .8s ease 9.8s forwards}
+.cinematic-footage .intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.72) contrast(1.08);animation:footage-drift 10s ease both}
+.cinematic-footage .intro-video-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,17,23,.78) 0%,rgba(9,17,23,.34) 48%,rgba(9,17,23,.08) 100%),linear-gradient(0deg,rgba(7,13,18,.48),transparent 35%,rgba(7,13,18,.25))}
+.cinematic-footage .intro-video-top{position:absolute;top:34px;left:7%;right:7%;display:flex;justify-content:space-between;font-size:8px;letter-spacing:2.2px;color:#f3f6f8;z-index:2}
+.cinematic-footage .intro-video-copy{position:absolute;left:10%;bottom:17%;z-index:2;animation:footage-copy 1.2s .8s both}
+.cinematic-footage .intro-video-copy>span{font-size:8px;letter-spacing:2.5px;color:#c3d5e1;font-weight:700}
+.cinematic-footage .intro-video-copy h2{font:500 clamp(44px,6.4vw,82px)/1.02 Manrope;letter-spacing:-4px;margin:20px 0 14px;color:#fff}
+.cinematic-footage .intro-video-copy h2 em{font-family:Georgia,serif;font-weight:400;color:#b7d0e1}
+.cinematic-footage .intro-video-copy p{font-size:13px;color:#d0d9df;margin:0 0 26px}
+.cinematic-footage .intro-video-copy a,.cinematic-footage .intro-video-controls button{display:inline-flex;align-items:center;gap:12px;color:#fff;font-size:8px;letter-spacing:1.7px;font-weight:700}
+.cinematic-footage .intro-video-copy a{border-bottom:1px solid #ffffff80;padding-bottom:11px}
+.cinematic-footage .intro-video-controls{position:absolute;bottom:30px;left:7%;right:7%;z-index:3;display:flex;justify-content:space-between;align-items:center}
+.cinematic-footage .intro-video-controls button{padding:8px 0}
+@keyframes footage-drift{from{transform:scale(1.08)}to{transform:scale(1.01)}}
+@keyframes footage-copy{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.cinematic-footage .intro-video{object-position:57% center}.cinematic-footage .intro-video-shade{background:linear-gradient(90deg,rgba(9,17,23,.58),rgba(9,17,23,.12)),linear-gradient(0deg,rgba(7,13,18,.62),transparent 55%)}.cinematic-footage .intro-video-top{top:22px;left:6%;right:6%;font-size:7px}.cinematic-footage .intro-video-copy{left:7%;right:7%;bottom:18%}.cinematic-footage .intro-video-copy h2{font-size:50px;letter-spacing:-3px}.cinematic-footage .intro-video-copy p{font-size:12px}.cinematic-footage .intro-video-controls{left:6%;right:6%;bottom:20px}}
