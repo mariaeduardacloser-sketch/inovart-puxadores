@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, Search, ShoppingBag, Sparkles } from "lucide-react";
+import CinematicIntro from "./components/cinematic-intro";
 
 const categories = [
   { n: "01", name: "Puxadores", detail: "O detalhe que muda tudo", shape: "handle" },
@@ -18,6 +19,7 @@ function ProductShape({ index }: { index: number }) { return <div className={`pr
 
 export default function Home() {
  return <main id="inicio">
+  <CinematicIntro />
   <div className="announcement"><span>DESIGN QUE SE SENTE NOS DETALHES</span><span className="announce-dot">✳</span><span>CONDIÇÕES ESPECIAIS NA LOJA</span><span className="announce-dot">✳</span><span>INSPIRE-SE. TRANSFORME.</span></div>
   <header className="header"><Mark/><nav><a href="#colecoes">Coleções</a><a href="#categorias">Categorias</a><a href="#universo">Inspiração</a><a href="#sobre">A Inovart</a></nav><div className="header-actions"><button aria-label="Buscar"><Search size={18}/></button><button aria-label="Sacola"><ShoppingBag size={18}/></button><button className="menu" aria-label="Menu"><Menu size={20}/></button></div></header>
   <section className="hero"><div className="hero-copy"><div className="eyebrow"><span/> DESIGN • ARQUITETURA • DETALHES</div><h1>O extraordinário<br/>mora nos <em>detalhes.</em></h1><p>Um encontro entre forma, matéria e função. Descubra ferragens que dão personalidade aos espaços.</p><a className="primary-link" href="#colecoes">EXPLORE A INOVART <ArrowUpRight size={16}/></a><div className="hero-foot"><span>01 — 04</span><span className="scroll-hint"><ArrowDown size={14}/> ROLE PARA DESCOBRIR</span></div></div><div className="hero-visual"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-door"><div className="door-panel"/><div className="door-handle"><span/></div><div className="door-shadow"/></div><div className="visual-caption"><span>FORMA & FUNÇÃO</span><b>Uma nova perspectiva<br/>para cada ambiente.</b></div><div className="visual-index">I / 2026</div></div><div className="hero-bottom-line"/></section>
