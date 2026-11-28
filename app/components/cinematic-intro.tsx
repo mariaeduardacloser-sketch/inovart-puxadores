@@ -1,55 +1,40 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Volume2, VolumeX } from "lucide-react";
+
+const footage = "https://videos.pexels.com/video-files/2108274/2108274-hd_1920_1080_25fps.mp4";
 
 export default function CinematicIntro() {
   const [visible, setVisible] = useState(true);
-  const [phase, setPhase] = useState(0);
+  const [muted, setMuted] = useState(true);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setVisible(false);
-      return;
-    }
-    const timers = [
-      window.setTimeout(() => setPhase(1), 1500),
-      window.setTimeout(() => setPhase(2), 3600),
-      window.setTimeout(() => setPhase(3), 5700),
-      window.setTimeout(() => setVisible(false), 9800),
-    ];
-    return () => timers.forEach(window.clearTimeout);
+    const timer = window.setTimeout(() => setVisible(false), 10500);
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!visible) return null;
 
   return (
-    <section className={`cinematic-intro phase-${phase}`} aria-label="Apresentação Inovart">
-      <div className="intro-grain" />
-      <div className="intro-topline"><span>INOVART®</span><span>PUXADORES & FERRAGENS</span></div>
-      <div className="intro-scene">
-        <div className="intro-halo" />
-        <div className="intro-door-frame">
-          <div className="intro-door">
-            <div className="intro-door-inset" />
-            <div className="intro-door-handle"><i /><b /></div>
-            <div className="intro-door-edge" />
-          </div>
-          <div className="intro-floor-shadow" />
-        </div>
-        <div className="intro-macro">
-          <span>O VALOR ESTÁ NO TOQUE</span>
-          <b>Forma. Matéria. Precisão.</b>
-        </div>
+    <section className="cinematic-intro cinematic-footage" aria-label="Apresentação Inovart">
+      <video className="intro-video" autoPlay muted={muted} playsInline preload="auto" onEnded={() => setVisible(false)}>
+        <source src={footage} type="video/mp4" />
+      </video>
+      <div className="intro-video-shade" />
+      <div className="intro-video-top"><span>INOVART®</span><span>PUXADORES & FERRAGENS</span></div>
+      <div className="intro-video-copy">
+        <span>O DESIGN COMEÇA NO DETALHE</span>
+        <h2>O toque que<br /><em>transforma espaços.</em></h2>
+        <p>Uma experiência feita para olhar de perto.</p>
+        <a href="#colecoes" onClick={() => setVisible(false)}>EXPLORAR COLEÇÕES <ArrowUpRight size={15} /></a>
       </div>
-      <div className="intro-copy">
-        <span className="intro-overline">DESIGN QUE SE SENTE NOS DETALHES</span>
-        <h2>Bem-vindo ao<br /><em>universo Inovart.</em></h2>
-        <p>Onde cada detalhe transforma ambientes.</p>
-        <a href="#colecoes" onClick={() => setVisible(false)}>ENTRAR NA INOVART <ArrowUpRight size={15} /></a>
+      <div className="intro-video-controls">
+        <button onClick={() => setMuted(value => !value)} aria-label={muted ? "Ativar som" : "Silenciar"}>
+          {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+        </button>
+        <button onClick={() => setVisible(false)}>PULAR INTRO <ArrowUpRight size={13} /></button>
       </div>
-      <div className="intro-footer"><span>DESIGN • ARQUITETURA • DETALHES</span><button onClick={() => setVisible(false)}>PULAR INTRO <ArrowDown size={13} /></button></div>
     </section>
   );
 }
