@@ -10,7 +10,7 @@ export default function CinematicIntro() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
-      setPhase(3);
+      setVisible(false);
       return;
     }
     const timers = [
