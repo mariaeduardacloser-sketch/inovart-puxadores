@@ -90,3 +90,69 @@
 .selector-note{margin-top:25px;font-size:10px;color:#7b8990;line-height:1.6}
 .selector-note span{color:#91aebe;margin-right:8px}
 @media(max-width:800px){.handle-explorer{padding:76px 6%}.handle-explorer-heading{display:block;margin-bottom:30px}.handle-explorer-heading>p{margin-top:20px}.handle-explorer-stage{grid-template-columns:1fr;gap:12px}.handle-model-view{height:390px}.handle-selector{padding:28px}.handle-selector>p{margin-bottom:20px}.model-view-label,.model-view-foot{left:16px;right:16px;font-size:7px}}
+
+
+/* INOVART — immersive opening: a door, changing details and an invitation inside */
+.intro-immersive{position:fixed;inset:0;z-index:50;overflow:hidden;background:#dce4e9;color:#233542;isolation:isolate;animation:inovart-intro-out .9s ease 17s forwards}
+.intro-immersive:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 42%,#f8fafb 0%,#e5ebef 35%,#b8c7d0 100%)}
+.intro-immersive-atmosphere{position:absolute;inset:0;background:linear-gradient(110deg,#f5f7f8b8 0%,transparent 42%,#526b7b12 100%),radial-gradient(ellipse at 50% 90%,#71899a26,transparent 55%);pointer-events:none}
+.intro-immersive-top,.intro-immersive-bottom{position:absolute;left:6.5%;right:6.5%;z-index:8;display:flex;align-items:center;justify-content:space-between;font-size:8px;letter-spacing:2px;color:#687d8b}
+.intro-immersive-top{top:30px}.intro-immersive-bottom{bottom:26px}
+.intro-immersive-mark{font:800 15px Manrope;letter-spacing:3px;color:#334e60}.intro-immersive-mark span{font-size:8px;vertical-align:top;margin-left:2px}
+.intro-immersive-bottom button{font-size:8px;letter-spacing:1.6px;display:flex;align-items:center;gap:8px;color:#526a7b}
+.intro-immersive-camera{position:absolute;inset:0;display:grid;place-items:center;perspective:1600px;transform-origin:52% 48%;animation:inovart-camera-travel 17s cubic-bezier(.62,0,.2,1) both}
+.intro-immersive-light{position:absolute;width:min(75vw,950px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffffffd9 0%,#ffffff70 35%,transparent 69%);filter:blur(22px);animation:inovart-light-bloom 17s ease both}
+.intro-immersive-doorway{position:relative;width:min(38vw,470px);height:min(76vh,720px);min-height:390px;transform:translateY(1%);perspective:1700px}
+.intro-immersive-room{position:absolute;inset:0;overflow:hidden;background:linear-gradient(90deg,#8296a3,#edf1f3 18%,#f7f8f8 70%,#9aabb5);box-shadow:inset 0 0 90px #31495730}
+.intro-room-wall{position:absolute;inset:0;background:linear-gradient(110deg,#d8e0e5,#f9faf9 42%,#c6d2d9)}
+.intro-room-light{position:absolute;inset:-15%;background:radial-gradient(ellipse at 55% 42%,#fff 0%,#ffffffa6 22%,transparent 62%);filter:blur(24px)}
+.intro-room-floor{position:absolute;left:-10%;right:-10%;bottom:0;height:22%;background:linear-gradient(180deg,#b6c3ca,#8296a2);transform:perspective(450px) rotateX(55deg);transform-origin:bottom;opacity:.55}
+.intro-immersive-door{position:absolute;inset:0;transform-origin:left center;transform:rotateY(-3deg);background:linear-gradient(100deg,#aebdc6 0%,#f5f7f8 12%,#dfe6ea 48%,#b5c3cc 100%);border:11px solid #f0f3f5;box-shadow:18px 25px 65px #354b5b38,inset 0 0 45px #ffffffb8;animation:inovart-door-open 17s cubic-bezier(.62,0,.2,1) both}
+.intro-door-border{position:absolute;inset:5.5%;border:1px solid #ffffffbd;box-shadow:inset 0 0 45px #70879712}
+.intro-door-panel{position:absolute;left:13%;right:13%;border:1px solid #ffffff70;box-shadow:inset 0 0 35px #6e829012}
+.intro-door-panel-one{top:11%;height:31%}.intro-door-panel-two{bottom:11%;height:35%}
+.intro-door-handle-set{position:absolute;right:12%;top:44%;width:70px;height:150px}
+.intro-handle{position:absolute;left:50%;top:50%;opacity:0;transform:translate(-50%,-50%);filter:drop-shadow(5px 8px 7px #263d4d45)}
+.intro-handle-black{width:11px;height:104px;border-radius:8px;background:linear-gradient(90deg,#080d11,#515b61 42%,#080d11);animation:inovart-handle-one 17s steps(1,end) both}
+.intro-handle-gold{width:12px;height:115px;border-radius:8px;background:linear-gradient(90deg,#77552d,#f0d49a 38%,#a87a3e 75%,#f9e5b8);animation:inovart-handle-two 17s steps(1,end) both}
+.intro-handle-chrome{width:13px;height:118px;border-radius:9px;background:linear-gradient(90deg,#687984,#fff 35%,#a6b6c0 70%,#fff);animation:inovart-handle-three 17s steps(1,end) both}
+.intro-handle-classic{width:19px;height:90px;border-radius:9px 9px 5px 5px;background:linear-gradient(90deg,#765536,#d8bd8d 38%,#9b7447 75%,#e9d2a8);animation:inovart-handle-four 17s steps(1,end) both}
+.intro-handle:before,.intro-handle:after{content:"";position:absolute;left:50%;width:30px;height:11px;transform:translateX(-50%);border-radius:5px;background:inherit;box-shadow:0 2px 4px #263d4d35}
+.intro-handle:before{top:12%}.intro-handle:after{bottom:12%}
+.intro-door-keyhole{position:absolute;right:calc(12% + 29px);top:calc(44% + 72px);width:5px;height:5px;border-radius:50%;background:#647783;opacity:.6}
+.intro-door-floor-shadow{position:absolute;left:-20%;right:-20%;bottom:-3%;height:8%;border-radius:50%;background:#30495b3d;filter:blur(25px)}
+.intro-immersive-copy{position:absolute;z-index:7;left:9%;bottom:16%;max-width:590px;opacity:0;transform:translateY(24px);animation:inovart-copy-reveal 17s ease both}
+.intro-immersive-kicker{font-size:8px;letter-spacing:2.5px;font-weight:700;color:#6d8798}
+.intro-immersive-copy h1{font:500 clamp(42px,5.5vw,76px)/1.02 Manrope;letter-spacing:-3.8px;margin:18px 0 8px;color:#263b49}
+.intro-immersive-copy h1 em{font-family:Georgia,serif;font-weight:400;color:#68869c}
+.intro-immersive-copy p{font:500 clamp(15px,1.5vw,19px) Manrope;color:#3f596b;margin:0 0 10px}
+.intro-immersive-description{display:block;font-size:11px;color:#71818c;margin-bottom:25px}
+.intro-immersive-copy>a{display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid #879ba8;padding-bottom:10px;font-size:8px;letter-spacing:1.8px;font-weight:700;color:#3e596c}
+@keyframes inovart-door-open{0%,46%{transform:rotateY(-3deg)}60%{transform:rotateY(-16deg)}76%,100%{transform:rotateY(-78deg)}}
+@keyframes inovart-camera-travel{0%,38%{transform:scale(1)}48%{transform:scale(1.12)}65%{transform:translateX(3%) scale(1.28)}82%,100%{transform:translate(16%,-1%) scale(1.55)}}
+@keyframes inovart-light-bloom{0%,42%{opacity:.25;transform:scale(.75)}72%,100%{opacity:1;transform:scale(1.25)}}
+@keyframes inovart-handle-one{0%,20%{opacity:1}21%,100%{opacity:0}}
+@keyframes inovart-handle-two{0%,20%,40%,100%{opacity:0}21%,39%{opacity:1}}
+@keyframes inovart-handle-three{0%,40%,60%,100%{opacity:0}41%,59%{opacity:1}}
+@keyframes inovart-handle-four{0%,60%,80%,100%{opacity:0}61%,79%{opacity:1}}
+@keyframes inovart-copy-reveal{0%,70%{opacity:0;transform:translateY(24px)}82%,100%{opacity:1;transform:translateY(0)}}
+@keyframes inovart-intro-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(max-width:700px){
+ .intro-immersive-top,.intro-immersive-bottom{left:6%;right:6%;font-size:6px;letter-spacing:1.3px}
+ .intro-immersive-top{top:20px}.intro-immersive-bottom{bottom:18px}
+ .intro-immersive-mark{font-size:12px;letter-spacing:2px}
+ .intro-immersive-doorway{width:66vw;height:56vh;min-height:340px;transform:translate(7%,-8%)}
+ .intro-immersive-copy{left:7%;right:7%;bottom:15%;max-width:none}
+ .intro-immersive-copy h1{font-size:clamp(39px,10vw,55px);letter-spacing:-2.7px;margin:13px 0 7px}
+ .intro-immersive-copy p{font-size:14px;line-height:1.45;max-width:310px}
+ .intro-immersive-description{font-size:10px;max-width:300px;line-height:1.6}
+ .intro-door-handle-set{right:11%;transform:scale(.78);transform-origin:center}
+ .intro-immersive-camera{animation-duration:17s}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-immersive{animation:inovart-intro-out .4s ease 6s forwards}
+ .intro-immersive-door{animation:none;transform:rotateY(-65deg)}
+ .intro-immersive-camera,.intro-immersive-light{animation:none}
+ .intro-immersive-copy{opacity:1;transform:none;animation:none}
+ .intro-handle-black{opacity:0}.intro-handle-chrome{opacity:1}
+}
