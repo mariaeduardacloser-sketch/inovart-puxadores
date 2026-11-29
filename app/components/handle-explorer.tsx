@@ -5,10 +5,10 @@ import { Canvas } from "@react-three/fiber";
 import { Environment, Html, OrbitControls, useGLTF, Center } from "@react-three/drei";
 
 const choices = [
-  { name: "Flor de Lis", family: "Decorativo", file: "/models/flor-de-lis.glb", finish: "Metal clássico", color: "#b8a27e" },
-  { name: "Bertolini", family: "Linear contemporâneo", file: "/models/puxador-bertolini.glb", finish: "Cromado", color: "#c9d3da" },
-  { name: "Colonial", family: "Clássico", file: "/models/puxador-colonial.glb", finish: "Rústico", color: "#987a54" },
-  { name: "Sophia", family: "Ponto", file: "/models/puxador-sophia.glb", finish: "Acabamento delicado", color: "#d2c6b5" },
+  { name: "Flor de Lis", family: "Decorativo", file: "https://pwq4weqahybvxr36.public.blob.vercel-storage.com/inovart/models/flor-de-lis.glb", finish: "Metal clássico", color: "#b8a27e" },
+  { name: "Bertolini", family: "Linear contemporâneo", file: "https://pwq4weqahybvxr36.public.blob.vercel-storage.com/inovart/models/puxador-bertolini.glb", finish: "Cromado", color: "#c9d3da" },
+  { name: "Colonial", family: "Clássico", file: "https://pwq4weqahybvxr36.public.blob.vercel-storage.com/inovart/models/puxador-colonial.glb", finish: "Rústico", color: "#987a54" },
+  { name: "Sophia", family: "Ponto", file: "https://pwq4weqahybvxr36.public.blob.vercel-storage.com/inovart/models/puxador-sophia.glb", finish: "Acabamento delicado", color: "#d2c6b5" },
 ];
 
 function ProductModel({ file }: { file: string }) {
