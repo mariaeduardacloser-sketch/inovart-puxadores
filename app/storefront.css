@@ -380,3 +380,13 @@
  .iv-intro-backdrop{filter:blur(25px) brightness(.28)}
 }
 @media(prefers-reduced-motion:reduce){.iv-mini-3d canvas{animation:none}}
+
+/* Refinements requested after mobile review */
+@media(max-width:680px){
+  .iv-intro-video{object-fit:contain!important;object-position:center!important;transform:scale(.96);background:transparent}
+  .iv-intro-backdrop{filter:blur(24px) brightness(.3)}
+  .iv-hero-image{width:94%;max-height:68svh;margin:0 auto;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important}
+  .iv-hero-picture{background:#eef2f5;overflow:hidden}
+}
+.iv-camera-status button{margin-top:8px;min-height:44px;padding:0 20px;border:1px solid #ffffff9c;background:#ffffff24;color:#fff;font:700 9px 'DM Sans',Arial,sans-serif;letter-spacing:1px;backdrop-filter:blur(10px)}
+.iv-camera-status button:disabled{opacity:.65}
