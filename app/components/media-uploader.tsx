@@ -86,7 +86,7 @@ async function makeTransparentLogo(file: File, symbolOnly = false): Promise<File
     const left = Math.round(source.width * 0.40);
     const top = Math.round(source.height * 0.35);
     const width = Math.round(source.width * 0.22);
-    const height = Math.round(source.height * 0.17);
+    const height = Math.round(source.height * 0.13);
     output.width = width;
     output.height = height;
     context.drawImage(source, left, top, width, height, 0, 0, width, height);
@@ -100,7 +100,7 @@ async function makeTransparentLogo(file: File, symbolOnly = false): Promise<File
       Math.round(source.width * 0.40),
       Math.round(source.height * 0.35),
       Math.round(source.width * 0.22),
-      Math.round(source.height * 0.17),
+      Math.round(source.height * 0.13),
       0,
       5,
       215,
@@ -207,7 +207,7 @@ export default function MediaUploader() {
         <div className="iv-upload-icon"><LockKeyhole size={22} /></div>
         <h1>Preparar mídias<br /><em>da Inovart.</em></h1>
         <p className="iv-upload-intro">
-          Envie o vídeo de abertura, o banner, a logo e os quatro modelos 3D para a biblioteca privada de trabalho do site.
+          Envie o vídeo de abertura, o banner, a logo e os quatro modelos 3D para a biblioteca de mídia do site.
         </p>
 
         <label className="iv-upload-secret">
