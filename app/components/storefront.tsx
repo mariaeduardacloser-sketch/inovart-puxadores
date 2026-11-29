@@ -1,0 +1,503 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Instagram,
+  Menu,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash2,
+  X,
+} from "lucide-react";
+import CinematicIntro from "./cinematic-intro";
+
+const Product3DViewer = dynamic(() => import("./product-3d-viewer"), {
+  ssr: false,
+  loading: () => <div className="iv-3d-loading-shell">Preparando a experiência 3D…</div>,
+});
+
+const INSTAGRAM_URL = "https://www.instagram.com/innovartepuxadores/";
+
+const products = [
+  {
+    id: "sophia",
+    name: "Puxador Sophia",
+    family: "Design contemporâneo",
+    measure: "Ø 3,3 cm · altura 2 cm",
+    detail: "Formato redondo, proporção delicada e presença discreta.",
+    modelPath: "inovart/models/puxador-sophia.glb",
+    accent: "champagne",
+  },
+  {
+    id: "colonial",
+    name: "Puxador Colonial Flor Rústica",
+    family: "Linha clássica",
+    measure: "15 × 5 × 5 cm",
+    detail: "Um acabamento de personalidade para composições acolhedoras.",
+    modelPath: "inovart/models/puxador-colonial.glb",
+    accent: "bronze",
+  },
+  {
+    id: "bertolini",
+    name: "Puxador Evidence Bertolini",
+    family: "Linha contemporânea",
+    measure: "Furação: 192 mm",
+    detail: "Medida entre furos informada para instalação; dimensão total aproximada de 25 cm.",
+    modelPath: "inovart/models/puxador-bertolini.glb",
+    accent: "chrome",
+  },
+  {
+    id: "flor-de-lis",
+    name: "Gancho Flor de Lis",
+    family: "Linha decorativa",
+    measure: "11 cm · comprimento total",
+    detail: "Detalhe ornamental com presença e funcionalidade.",
+    modelPath: "inovart/models/flor-de-lis.glb",
+    accent: "gold",
+  },
+] as const;
+
+type Product = (typeof products)[number];
+type CartLine = { id: string; quantity: number };
+
+const categories = [
+  { number: "01", title: "Puxadores", copy: "Detalhes que transformam o móvel.", image: "pull" },
+  { number: "02", title: "Dobradiças", copy: "Movimento preciso em cada abertura.", image: "hinge" },
+  { number: "03", title: "Ferragens", copy: "Soluções funcionais para seus projetos.", image: "hardware" },
+  { number: "04", title: "Acessórios para móveis", copy: "Pés, suportes e acabamentos.", image: "accessory" },
+];
+
+type Assets = Record<string, string>;
+
+function moneyPlaceholder() {
+  return "R$ 000,00";
+}
+
+function Brand({ logo }: { logo?: string }) {
+  return (
+    <a className="iv-brand" href="#inicio" aria-label="Inovart Puxadores — início">
+      {logo ? (
+        <img src={logo} alt="Inovart Puxadores" />
+      ) : (
+        <span className="iv-brand-wordmark">
+          <strong>INOVART</strong>
+          <small>PUXADORES</small>
+        </span>
+      )}
+    </a>
+  );
+}
+
+function ProductArtwork({ accent, index }: { accent: string; index: number }) {
+  return (
+    <div className={`iv-product-art iv-art-${accent}`} aria-hidden="true">
+      <span className="iv-art-shadow" />
+      <span className={index === 0 ? "iv-art-knob" : "iv-art-bar"}>
+        <i />
+        {index !== 0 ? <b /> : null}
+      </span>
+      {index === 0 ? <span className="iv-art-base" /> : null}
+      <span className="iv-art-reflection" />
+    </div>
+  );
+}
+
+export default function Storefront() {
+  const [assets, setAssets] = useState<Assets>({});
+  const [activeModel, setActiveModel] = useState<string>("sophia");
+  const [cart, setCart] = useState<CartLine[]>([]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cartReady, setCartReady] = useState(false);
+  const [checkoutMessage, setCheckoutMessage] = useState("");
+  const [copyMessage, setCopyMessage] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/media", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : { assets: {} }))
+      .then((data: { assets?: Assets }) => {
+        if (!cancelled) setAssets(data.assets ?? {});
+      })
+      .catch(() => {
+        if (!cancelled) setAssets({});
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("inovart-cart-v1");
+      if (saved) {
+        const parsed = JSON.parse(saved) as CartLine[];
+        if (Array.isArray(parsed)) setCart(parsed);
+      }
+    } catch {
+      // A malformed cart is ignored safely.
+    }
+    setCartReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (cartReady) {
+      try {
+        window.localStorage.setItem("inovart-cart-v1", JSON.stringify(cart));
+      } catch {
+        // The cart remains usable for the current visit if storage is unavailable.
+      }
+    }
+  }, [cart, cartReady]);
+
+  useEffect(() => {
+    const favicon = assets["inovart/favicon.png"];
+    if (!favicon) return;
+    let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    link.href = favicon;
+  }, [assets]);
+
+  const cartCount = cart.reduce((sum, line) => sum + line.quantity, 0);
+  const cartProducts = useMemo(
+    () =>
+      cart
+        .map((line) => ({
+          ...line,
+          product: products.find((product) => product.id === line.id),
+        }))
+        .filter((line): line is CartLine & { product: Product } => Boolean(line.product)),
+    [cart]
+  );
+
+  function addToCart(id: string) {
+    setCart((current) => {
+      const found = current.find((line) => line.id === id);
+      if (found) {
+        return current.map((line) =>
+          line.id === id ? { ...line, quantity: line.quantity + 1 } : line
+        );
+      }
+      return [...current, { id, quantity: 1 }];
+    });
+    setCheckoutMessage("");
+    setCartOpen(true);
+  }
+
+  function changeQuantity(id: string, amount: number) {
+    setCart((current) =>
+      current
+        .map((line) =>
+          line.id === id ? { ...line, quantity: Math.max(0, line.quantity + amount) } : line
+        )
+        .filter((line) => line.quantity > 0)
+    );
+  }
+
+  function removeLine(id: string) {
+    setCart((current) => current.filter((line) => line.id !== id));
+  }
+
+  async function copyOrder() {
+    const text = [
+      "PEDIDO — INOVART PUXADORES",
+      ...cartProducts.map(
+        ({ product, quantity }) => `${quantity}x ${product.name} — ${moneyPlaceholder()}`
+      ),
+      "Valores a confirmar.",
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyMessage("Lista do pedido copiada.");
+    } catch {
+      setCopyMessage("Não foi possível copiar automaticamente neste navegador.");
+    }
+  }
+
+  async function startCheckout() {
+    setCheckoutMessage("A integração de checkout será ativada após vincular os produtos e variantes da Nuvemshop.");
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: cartProducts.map(({ product, quantity }) => ({
+            productId: product.id,
+            quantity,
+          })),
+        }),
+      });
+      const data = (await response.json()) as { checkout_url?: string; error?: string };
+      if (response.ok && data.checkout_url) {
+        window.location.assign(data.checkout_url);
+        return;
+      }
+      if (data.error) setCheckoutMessage(data.error);
+    } catch {
+      setCheckoutMessage("Não foi possível iniciar o checkout agora.");
+    }
+  }
+
+  function explore3d(id: string) {
+    setActiveModel(id);
+    document.getElementById("iv-3d")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const introVideo = assets["inovart/abertura.mp4"];
+  const heroImage = assets["inovart/hero.jpg"];
+  const logoImage = assets["inovart/logo.png"];
+
+  return (
+    <main className="iv-site" id="inicio">
+      <CinematicIntro src={introVideo} poster={heroImage} />
+
+      <div className="iv-topline">
+        <span>DESIGN · FUNCIONALIDADE · PERSONALIDADE</span>
+        <span>INOVART PUXADORES</span>
+        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+          <Instagram size={13} /> @innovartepuxadores
+        </a>
+      </div>
+
+      <header className="iv-header">
+        <Brand logo={logoImage} />
+        <nav className={mobileMenuOpen ? "iv-nav is-open" : "iv-nav"} aria-label="Navegação principal">
+          <a href="#mais-vendidos" onClick={() => setMobileMenuOpen(false)}>Mais vendidos</a>
+          <a href="#categorias" onClick={() => setMobileMenuOpen(false)}>Categorias</a>
+          <a href="#iv-3d" onClick={() => setMobileMenuOpen(false)}>Explore em 3D</a>
+          <a href="#instagram" onClick={() => setMobileMenuOpen(false)}>Instagram</a>
+        </nav>
+        <div className="iv-header-actions">
+          <a className="iv-header-instagram" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram da Inovart">
+            <Instagram size={19} />
+          </a>
+          <button className="iv-cart-trigger" type="button" onClick={() => setCartOpen(true)} aria-label={`Abrir sacola, ${cartCount} itens`}>
+            <ShoppingBag size={19} />
+            <span>MINHA SACOLA</span>
+            <b>{cartCount}</b>
+          </button>
+          <button
+            className="iv-menu-trigger"
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
+      </header>
+
+      <section className="iv-hero" aria-label="O detalhe que transforma seus móveis">
+        {heroImage ? (
+          <img className="iv-hero-image" src={heroImage} alt="Puxadores e ferragens Inovart em acabamentos cromado e dourado" fetchPriority="high" />
+        ) : (
+          <div className="iv-hero-placeholder">
+            <div className="iv-hero-product iv-hero-product-a" />
+            <div className="iv-hero-product iv-hero-product-b" />
+            <div className="iv-hero-product iv-hero-product-c" />
+            <div className="iv-hero-placeholder-copy">
+              <span>O DETALHE QUE</span>
+              <strong>TRANSFORMA</strong>
+              <span>SEUS MÓVEIS</span>
+              <i />
+              <p>Puxadores, dobradiças e ferragens<br />com <b>qualidade e confiança.</b></p>
+            </div>
+          </div>
+        )}
+      </section>
+      <div className="iv-hero-actions">
+        <div>
+          <span className="iv-kicker">A SUA IDEIA. O NOSSO DETALHE.</span>
+          <p>Peças que dão forma à personalidade de cada ambiente.</p>
+        </div>
+        <div className="iv-hero-buttons">
+          <a className="iv-button iv-button-dark" href="#mais-vendidos">EXPLORAR PRODUTOS <ArrowDownRight size={16} /></a>
+          <a className="iv-button iv-button-light" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">INSTAGRAM <Instagram size={16} /></a>
+        </div>
+      </div>
+
+      <section className="iv-trust-strip" aria-label="Diferenciais">
+        <div><span>01</span><strong>VARIEDADE</strong><small>Peças para diferentes projetos</small></div>
+        <div><span>02</span><strong>DETALHES</strong><small>Acabamentos que valorizam</small></div>
+        <div><span>03</span><strong>EXPERIÊNCIA</strong><small>Explore os modelos em 3D</small></div>
+      </section>
+
+      <section className="iv-products-section" id="mais-vendidos">
+        <div className="iv-section-heading">
+          <div>
+            <span className="iv-kicker">SELEÇÃO INOVART</span>
+            <h2>Mais vendidos.<br /><em>Mais personalidade.</em></h2>
+          </div>
+          <p>Uma seleção inicial de modelos para explorar, comparar e adicionar à sua sacola.</p>
+        </div>
+
+        <div className="iv-product-grid">
+          {products.map((product, index) => (
+            <article className="iv-product-card" key={product.id}>
+              <div className="iv-product-image">
+                <span className="iv-product-index">0{index + 1}</span>
+                <span className="iv-product-badge">DESTAQUE</span>
+                <ProductArtwork accent={product.accent} index={index} />
+                <button type="button" className="iv-product-3d" onClick={() => explore3d(product.id)}>
+                  <ArrowUpRight size={15} /> VER EM 3D
+                </button>
+              </div>
+              <div className="iv-product-card-info">
+                <div className="iv-product-meta">{product.family}</div>
+                <h3>{product.name}</h3>
+                <p className="iv-product-measure">{product.measure}</p>
+                <p className="iv-product-detail">{product.detail}</p>
+                <div className="iv-product-buy-row">
+                  <div>
+                    <span className="iv-price">{moneyPlaceholder()}</span>
+                    <small>VALOR A CONFIRMAR</small>
+                  </div>
+                  <button type="button" onClick={() => addToCart(product.id)} aria-label={`Adicionar ${product.name} à sacola`}>
+                    <Plus size={18} />
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <Product3DViewer
+        products={products.map((product) => ({
+          id: product.id,
+          name: product.name,
+          modelPath: product.modelPath,
+        }))}
+        assets={assets}
+        activeId={activeModel}
+        onSelect={setActiveModel}
+      />
+
+      <section className="iv-categories-section" id="categorias">
+        <div className="iv-section-heading">
+          <div>
+            <span className="iv-kicker">ENCONTRE O QUE PRECISA</span>
+            <h2>Um universo de<br /><em>possibilidades.</em></h2>
+          </div>
+          <p>Organizamos as linhas para facilitar a descoberta. Novos itens serão adicionados ao catálogo gradualmente.</p>
+        </div>
+        <div className="iv-category-grid">
+          {categories.map((category) => (
+            <a className="iv-category-card" href="#mais-vendidos" key={category.number}>
+              <div className={`iv-category-art iv-category-art-${category.image}`}>
+                <span />
+                <i />
+              </div>
+              <div className="iv-category-card-foot">
+                <span className="iv-category-number">{category.number}</span>
+                <div><h3>{category.title}</h3><p>{category.copy}</p></div>
+                <ArrowUpRight size={20} />
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="iv-instagram-section" id="instagram">
+        <div className="iv-instagram-copy">
+          <span className="iv-kicker">INSPIRAÇÃO QUE CONTINUA</span>
+          <h2>O universo Inovart<br /><em>também está no Instagram.</em></h2>
+          <p>Acompanhe novidades, referências e detalhes que inspiram novos projetos.</p>
+          <a className="iv-button iv-button-dark" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+            <Instagram size={17} /> @INNOVARTEPUXADORES <ArrowUpRight size={15} />
+          </a>
+        </div>
+        <a className="iv-instagram-visual" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Abrir Instagram da Inovart">
+          <div className="iv-instagram-tile iv-instagram-tile-one"><span>INOVART</span><b>O detalhe<br />transforma.</b></div>
+          <div className="iv-instagram-tile iv-instagram-tile-two"><span className="iv-tile-metal" /></div>
+          <div className="iv-instagram-tile iv-instagram-tile-three"><span>PUXADORES<br />DOBRADIÇAS<br />FERRAGENS</span></div>
+          <span className="iv-instagram-stamp"><Instagram size={21} /> VER PERFIL</span>
+        </a>
+      </section>
+
+      <section className="iv-final-cta">
+        <span className="iv-kicker">O PRÓXIMO DETALHE É SEU</span>
+        <h2>Seu projeto merece<br /><em>um toque Inovart.</em></h2>
+        <a className="iv-button iv-button-white" href="#mais-vendidos">ESCOLHER MEUS DETALHES <ArrowRight size={16} /></a>
+      </section>
+
+      <footer className="iv-footer">
+        <div className="iv-footer-main">
+          <Brand logo={logoImage} />
+          <p>Puxadores, dobradiças e ferragens<br />para dar vida aos seus projetos.</p>
+          <div className="iv-footer-links">
+            <a href="#mais-vendidos">Mais vendidos</a>
+            <a href="#categorias">Categorias</a>
+            <a href="#iv-3d">Explore em 3D</a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a>
+          </div>
+          <a className="iv-footer-social" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> @innovartepuxadores</a>
+        </div>
+        <div className="iv-footer-bottom">
+          <span>© {new Date().getFullYear()} INOVART PUXADORES. TODOS OS DIREITOS RESERVADOS.</span>
+          <span>DESENVOLVIDO COM CRIAR DIGITAL</span>
+        </div>
+      </footer>
+
+      {cartOpen ? (
+        <div className="iv-cart-layer" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setCartOpen(false);
+        }}>
+          <aside className="iv-cart-drawer" role="dialog" aria-modal="true" aria-label="Minha sacola">
+            <div className="iv-cart-head">
+              <div><span className="iv-kicker">SELEÇÃO INOVART</span><h2>Minha sacola <small>({cartCount})</small></h2></div>
+              <button type="button" onClick={() => setCartOpen(false)} aria-label="Fechar sacola"><X size={21} /></button>
+            </div>
+            {cartProducts.length ? (
+              <>
+                <div className="iv-cart-items">
+                  {cartProducts.map(({ product, quantity }) => (
+                    <div className="iv-cart-line" key={product.id}>
+                      <div className={`iv-cart-mini iv-mini-${product.accent}`}><span /></div>
+                      <div className="iv-cart-line-info">
+                        <strong>{product.name}</strong>
+                        <small>{product.measure}</small>
+                        <b>{moneyPlaceholder()}</b>
+                        <div className="iv-quantity">
+                          <button type="button" onClick={() => changeQuantity(product.id, -1)} aria-label="Diminuir quantidade"><Minus size={13} /></button>
+                          <span>{quantity}</span>
+                          <button type="button" onClick={() => changeQuantity(product.id, 1)} aria-label="Aumentar quantidade"><Plus size={13} /></button>
+                        </div>
+                      </div>
+                      <button type="button" className="iv-remove-line" onClick={() => removeLine(product.id)} aria-label={`Remover ${product.name}`}><Trash2 size={16} /></button>
+                    </div>
+                  ))}
+                </div>
+                <div className="iv-cart-summary">
+                  <div><span>Subtotal</span><strong>A definir</strong></div>
+                  <small>Os valores serão confirmados antes da liberação do checkout.</small>
+                  <button type="button" className="iv-checkout-button" onClick={startCheckout}>FINALIZAR NA NUVEMSHOP <ArrowUpRight size={16} /></button>
+                  <button type="button" className="iv-copy-order" onClick={copyOrder}>COPIAR LISTA DO PEDIDO</button>
+                  {checkoutMessage ? <p className="iv-cart-feedback" role="status">{checkoutMessage}</p> : null}
+                  {copyMessage ? <p className="iv-cart-feedback" role="status">{copyMessage}</p> : null}
+                </div>
+              </>
+            ) : (
+              <div className="iv-cart-empty">
+                <ShoppingBag size={34} />
+                <strong>Sua sacola está vazia.</strong>
+                <p>Adicione suas peças favoritas para montar um pedido.</p>
+                <button type="button" onClick={() => setCartOpen(false)}>CONTINUAR EXPLORANDO</button>
+              </div>
+            )}
+          </aside>
+        </div>
+      ) : null}
+    </main>
+  );
+}

@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./storefront.css";
 
 export const metadata: Metadata = {
-  title: "Inovart | Detalhes que transformam ambientes",
-  description: "Puxadores, dobradiças e ferragens para projetos que valorizam cada detalhe.",
+  title: "Inovart Puxadores | Detalhes que transformam ambientes",
+  description:
+    "Conheça a coleção Inovart de puxadores, dobradiças e ferragens. Explore produtos em 3D e monte seu pedido.",
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt-BR"><body>{children}</body></html>;
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="pt-BR">
+      <body>{children}</body>
+    </html>
+  );
 }
