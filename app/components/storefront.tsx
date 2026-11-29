@@ -21,6 +21,8 @@ const Product3DViewer = dynamic(() => import("./product-3d-viewer"), {
   loading: () => <div className="iv-3d-loading-shell">Preparando a experiência 3D…</div>,
 });
 
+const MiniProductPreview = dynamic(() => import("./product-3d-viewer").then((mod) => mod.MiniProductPreview), { ssr: false, loading: () => <div className="iv-mini-3d-loading">3D</div> });
+
 const INSTAGRAM_URL = "https://www.instagram.com/innovartepuxadores/";
 const WHATSAPP_URL = "https://wa.me/5511963357494?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Inovart%20e%20quero%20mais%20informa%C3%A7%C3%B5es.";
 
@@ -111,6 +113,8 @@ function ProductArtwork({ accent, index }: { accent: string; index: number }) {
 export default function Storefront() {
   const [assets, setAssets] = useState<Assets>({});
   const [activeModel, setActiveModel] = useState<string>("sophia");
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const [cameraMode, setCameraMode] = useState(false);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -260,9 +264,10 @@ export default function Storefront() {
     }
   }
 
-  function explore3d(id: string) {
+  function explore3d(id: string, useCamera = false) {
     setActiveModel(id);
-    document.getElementById("iv-3d")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setCameraMode(useCamera);
+    setViewerOpen(true);
   }
 
   const introVideo = assets["inovart/abertura.mp4"];
@@ -365,9 +370,14 @@ export default function Storefront() {
               <div className="iv-product-image">
                 <span className="iv-product-index">0{index + 1}</span>
                 <span className="iv-product-badge">DESTAQUE</span>
-                <ProductArtwork accent={product.accent} index={index} />
-                <button type="button" className="iv-product-3d" onClick={() => explore3d(product.id)}>
-                  <ArrowUpRight size={15} /> VER EM 3D
+                <MiniProductPreview modelUrl={assets[product.modelPath]} />
+              </div>
+              <div className="iv-product-view-actions">
+                <button type="button" onClick={() => explore3d(product.id, false)}>
+                  <ArrowUpRight size={14} /> EXPLORAR EM 3D
+                </button>
+                <button type="button" onClick={() => explore3d(product.id, true)}>
+                  <span className="iv-camera-dot" /> VER NO MEU ESPAÇO
                 </button>
               </div>
               <div className="iv-product-card-info">
@@ -395,10 +405,14 @@ export default function Storefront() {
           id: product.id,
           name: product.name,
           modelPath: product.modelPath,
+          measure: product.measure,
         }))}
         assets={assets}
         activeId={activeModel}
         onSelect={setActiveModel}
+        open={viewerOpen}
+        initialCameraMode={cameraMode}
+        onClose={() => setViewerOpen(false)}
       />
 
       <section className="iv-categories-section" id="categorias">
