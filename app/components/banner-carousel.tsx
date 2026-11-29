@@ -26,9 +26,7 @@ export default function BannerCarousel() {
   return (
     <section className={styles.carousel} aria-label="Destaques da Inovart"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
-      }}>
+      onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
       <div className={styles.track} aria-live="off">
         {slides.map((slide, index) => (
           <article key={slide.id} className={`${styles.slide} ${index === active ? styles.active : ""}`}
