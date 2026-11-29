@@ -39,7 +39,7 @@ export default function BannerCarousel() {
                   <span className={styles.eyebrow}><i /> DESIGN · ARQUITETURA · DETALHES</span>
                   <h1>O extraordinário<br />mora nos <em>detalhes.</em></h1>
                   <p>Um encontro entre forma, matéria e função. Descubra ferragens que dão personalidade aos espaços.</p>
-                  <a href="#colecoes" className={styles.cta}>EXPLORE A INOVART <ArrowUpRight size={16} /></a>
+                  <a href="#mais-vendidos" className={styles.cta}>EXPLORE A INOVART <ArrowUpRight size={16} /></a>
                   <span className={styles.scroll}><ArrowDown size={13} /> ROLE PARA DESCOBRIR</span>
                 </div>
                 <div className={styles.visual} aria-hidden="true">

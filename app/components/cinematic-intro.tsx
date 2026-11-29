@@ -1,57 +1,71 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
 
-const INTRO_VIDEO = "https://pwq4weqahybvxr36.public.blob.vercel-storage.com/inovart/abertura.mp4";
+type Props = {
+  src?: string;
+  poster?: string;
+};
 
-export default function CinematicIntro() {
-  const [visible, setVisible] = useState(true);
+export default function CinematicIntro({ src, poster }: Props) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const unlock = () => setVisible(false);
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") unlock();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    document.documentElement.classList.add("inovart-intro-active");
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.documentElement.classList.remove("inovart-intro-active");
-    };
-  }, []);
+    if (!src) return;
+    try {
+      if (window.sessionStorage.getItem("inovart-intro-seen") === "1") return;
+    } catch {
+      // Storage may be blocked; the intro still works for this page view.
+    }
 
-  if (!visible) return null;
+    setVisible(true);
+    const timer = window.setTimeout(finish, 30000);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [src]);
+
+  function finish() {
+    setVisible(false);
+    try {
+      window.sessionStorage.setItem("inovart-intro-seen", "1");
+    } catch {
+      // Ignore storage restrictions.
+    }
+  }
+
+
+
+  if (!visible || !src) return null;
 
   return (
-    <section className="cinematic-intro intro-immersive" aria-label="Abertura Inovart">
+    <div className="iv-intro" role="dialog" aria-label="Abertura Inovart">
+      {poster ? (
+        <div
+          className="iv-intro-backdrop"
+          style={{ backgroundImage: `url("${poster}")` }}
+          aria-hidden="true"
+        />
+      ) : null}
       <video
-        className="intro-opening-video"
-        src={INTRO_VIDEO}
+        ref={videoRef}
+        className="iv-intro-video"
+        src={src}
+        poster={poster}
         autoPlay
         muted
         playsInline
         preload="auto"
-        onEnded={() => setVisible(false)}
-        onError={() => setVisible(false)}
-        aria-label="Vídeo de abertura da Inovart"
+        onEnded={finish}
+        onError={finish}
       />
-      <div className="intro-video-shade" />
-      <div className="intro-immersive-top">
-        <span className="intro-immersive-mark">INOVART<span>®</span></span>
-        <span>PUXADORES · DOBRADIÇAS · FERRAGENS</span>
+      <div className="iv-intro-controls">
+        <button type="button" onClick={finish} aria-label="Pular abertura">
+          <span>PULAR ABERTURA</span>
+          <X size={17} />
+        </button>
       </div>
-      <div className="intro-immersive-copy">
-        <span className="intro-immersive-kicker">DESIGN · PERSONALIDADE · DETALHES</span>
-        <h1>Bem-vindo ao<br /><em>universo Inovart.</em></h1>
-        <p>Onde cada detalhe transforma ambientes.</p>
-        <span className="intro-immersive-description">Puxadores, dobradiças e ferragens para dar vida aos seus projetos.</span>
-        <a href="#colecoes" onClick={() => setVisible(false)}>ENTRAR NA INOVART <ArrowUpRight size={15} /></a>
-      </div>
-      <div className="intro-immersive-bottom">
-        <span>UMA NOVA PERSPECTIVA PARA CADA AMBIENTE</span>
-        <button onClick={() => setVisible(false)}>PULAR ABERTURA <ArrowUpRight size={13} /></button>
-      </div>
-    </section>
+    </div>
   );
 }
