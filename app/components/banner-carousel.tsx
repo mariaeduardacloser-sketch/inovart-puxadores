@@ -6,8 +6,8 @@ import styles from "./banner-carousel.module.css";
 
 const slides = [
   { id: "brand", kind: "brand" as const, label: "Conheça a Inovart" },
-  { id: "banner2", kind: "image" as const, src: "/banner2.png", alt: "Banner promocional Inovart — condições especiais", label: "Condições especiais" },
-  { id: "banner3", kind: "image" as const, src: "/banner3.png", alt: "Banner institucional Inovart — compra segura e entrega rápida para todo o Brasil", label: "Confiança em cada compra" },
+  { id: "banner2", kind: "image" as const, src: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/banner2.png", alt: "Banner promocional Inovart — condições especiais", label: "Condições especiais" },
+  { id: "banner3", kind: "image" as const, src: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/banner3.png", alt: "Banner institucional Inovart — compra segura e entrega rápida para todo o Brasil", label: "Confiança em cada compra" },
 ];
 
 export default function BannerCarousel() {
