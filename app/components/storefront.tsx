@@ -21,7 +21,6 @@ const Product3DViewer = dynamic(() => import("./product-3d-viewer"), {
   loading: () => <div className="iv-3d-loading-shell">Preparando a experiência 3D…</div>,
 });
 
-const MiniProductPreview = dynamic(() => import("./product-3d-viewer").then((mod) => mod.MiniProductPreview), { ssr: false, loading: () => <div className="iv-mini-3d-loading">3D</div> });
 
 const INSTAGRAM_URL = "https://www.instagram.com/innovartepuxadores/";
 const WHATSAPP_URL = "https://wa.me/5511963357494?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Inovart%20e%20quero%20mais%20informa%C3%A7%C3%B5es.";
@@ -33,6 +32,7 @@ const products = [
     family: "Design contemporâneo",
     measure: "Ø 3,3 cm · altura 2 cm",
     detail: "Formato redondo, proporção delicada e presença discreta.",
+    imagePath: "/products/sophia.webp",
     modelPath: "inovart/models/puxador-sophia.glb",
     accent: "champagne",
   },
@@ -42,6 +42,7 @@ const products = [
     family: "Linha clássica",
     measure: "15 × 5 × 5 cm",
     detail: "Um acabamento de personalidade para composições acolhedoras.",
+    imagePath: "/products/colonial.webp",
     modelPath: "inovart/models/puxador-colonial.glb",
     accent: "bronze",
   },
@@ -51,6 +52,7 @@ const products = [
     family: "Linha contemporânea",
     measure: "Furação: 192 mm",
     detail: "Medida entre furos informada para instalação; dimensão total aproximada de 25 cm.",
+    imagePath: "/products/bertolini.webp",
     modelPath: "inovart/models/puxador-bertolini.glb",
     accent: "chrome",
   },
@@ -60,6 +62,7 @@ const products = [
     family: "Linha decorativa",
     measure: "11 cm · comprimento total",
     detail: "Detalhe ornamental com presença e funcionalidade.",
+    imagePath: "/products/flor-de-lis.webp",
     modelPath: "inovart/models/flor-de-lis.glb",
     accent: "gold",
   },
@@ -370,7 +373,7 @@ export default function Storefront() {
               <div className="iv-product-image">
                 <span className="iv-product-index">0{index + 1}</span>
                 <span className="iv-product-badge">DESTAQUE</span>
-                <MiniProductPreview modelUrl={assets[product.modelPath]} />
+                <img className="iv-product-static-image" src={product.imagePath} alt={product.name} loading="lazy" />
               </div>
               <div className="iv-product-card-info">
                 <div className="iv-product-meta">{product.family}</div>
@@ -385,10 +388,10 @@ export default function Storefront() {
                 </div>
                 <div className="iv-product-view-actions">
                   <button type="button" onClick={() => explore3d(product.id, false)}>
-                    <ArrowUpRight size={14} /> EXPLORAR EM 3D
+                    EXPLORAR EM 3D
                   </button>
                   <button type="button" onClick={() => explore3d(product.id, true)}>
-                    <span className="iv-camera-dot" /> VER NO MEU ESPAÇO
+                    VER NO MEU ESPAÇO
                   </button>
                   <button className="iv-add-cart-button" type="button" onClick={() => addToCart(product.id)}>
                     ADICIONAR AO CARRINHO <ShoppingBag size={15} />
