@@ -156,3 +156,23 @@
  .intro-immersive-copy{opacity:1;transform:none;animation:none}
  .intro-handle-black{opacity:0}.intro-handle-chrome{opacity:1}
 }
+
+
+/* Opening video: keep the storefront hidden until the opening ends. */
+main:has(.cinematic-intro) > :not(.cinematic-intro){visibility:hidden}
+.intro-immersive{background:#050607;animation:none}
+.intro-opening-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#050607}
+.intro-video-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,8,11,.58),rgba(5,8,11,.12) 72%),linear-gradient(0deg,rgba(5,8,11,.42),transparent 38%)}
+.intro-immersive-top,.intro-immersive-bottom{z-index:8;color:#fff;text-shadow:0 1px 12px #0008}
+.intro-immersive-mark{color:#fff}
+.intro-immersive-bottom button{color:#fff}
+.intro-immersive-copy{z-index:7;opacity:1;transform:none;animation:none}
+.intro-immersive-kicker,.intro-immersive-copy p,.intro-immersive-description{color:#fff;text-shadow:0 1px 12px #0009}
+.intro-immersive-copy h1,.intro-immersive-copy h1 em{color:#fff;text-shadow:0 2px 22px #0009}
+.intro-immersive-copy>a{color:#fff;border-color:#ffffffa6;text-shadow:0 1px 12px #0009}
+@media(max-width:700px){
+ .intro-immersive-copy{left:7%;right:7%;bottom:15%;max-width:none}
+ .intro-immersive-copy h1{font-size:clamp(38px,10vw,58px);letter-spacing:-2px}
+ .intro-immersive-top{top:20px}
+ .intro-immersive-bottom{bottom:18px}
+}
