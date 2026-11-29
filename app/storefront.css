@@ -319,3 +319,64 @@
 .iv-whatsapp-float{position:fixed;z-index:30;right:22px;bottom:22px;padding:13px 18px;border-radius:999px;background:#173f35;color:#fff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.06em;box-shadow:0 8px 28px #0002}
 .iv-footer-socials{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:680px){.iv-instagram-feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.iv-whatsapp-float{right:14px;bottom:14px;padding:12px 15px}}
+
+
+/* Product previews: compact 3D inside each best-seller card */
+.iv-product-image{height:clamp(210px,23vw,300px);background:radial-gradient(ellipse at 50% 48%,#fff 0%,#edf1f3 62%,#e2e8ec 100%)}
+.iv-mini-3d{position:absolute;inset:0;display:grid;place-items:center}
+.iv-mini-3d canvas{width:100%!important;height:100%!important;touch-action:pan-y}
+.iv-mini-3d-loading{display:grid;place-items:center;width:100%;height:100%;font:700 8px 'DM Sans',Arial,sans-serif;letter-spacing:1.4px;color:#8b9ba5}
+.iv-mini-3d-caption{position:absolute;left:13px;bottom:12px;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#ffffffc9;color:#61798a;font:700 7px 'DM Sans',Arial,sans-serif;letter-spacing:1px;pointer-events:none}
+.iv-product-view-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.iv-product-view-actions button{min-height:36px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 5px;background:#173a55;color:#fff;font:700 7px 'DM Sans',Arial,sans-serif;letter-spacing:.45px;white-space:nowrap}
+.iv-product-view-actions button+button{background:#f2f5f7;color:#24475f;border:1px solid #dbe3e8}
+.iv-camera-dot{width:7px;height:7px;border:1.5px solid currentColor;border-radius:50%;display:inline-block;position:relative}
+.iv-camera-dot:after{content:"";position:absolute;left:1px;right:1px;top:-3px;height:2px;background:currentColor;border-radius:2px}
+.iv-product-card-info{padding-top:13px}
+.iv-viewer-layer{position:fixed;inset:0;z-index:120;background:#081827d9;backdrop-filter:blur(8px);display:grid;place-items:center;padding:clamp(10px,3vw,34px)}
+.iv-viewer-modal{width:min(1080px,100%);max-height:94svh;overflow:auto;background:#fff;box-shadow:0 28px 100px #06111d70;display:grid;grid-template-rows:auto minmax(300px,1fr) auto}
+.iv-viewer-header{display:flex;justify-content:space-between;align-items:center;padding:20px 25px;border-bottom:1px solid #e7ecef}
+.iv-viewer-header h2{font:600 22px Manrope,Arial,sans-serif;color:#203c51;margin:7px 0 3px}
+.iv-viewer-header p{font:400 10px 'DM Sans',Arial,sans-serif;color:#82919b;margin:0}
+.iv-viewer-header>button{width:38px;height:38px;display:grid;place-items:center;background:#f0f3f5;color:#34546b}
+.iv-viewer-stage{height:min(60vh,610px);min-height:320px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#fff 0%,#e6edf1 58%,#d4dfe5 100%)}
+.iv-viewer-stage>canvas{width:100%;height:100%}
+.iv-viewer-hint{position:absolute;left:18px;bottom:15px;display:flex;align-items:center;gap:8px;color:#617c8e;background:#ffffffbd;padding:8px 10px;font:700 7px 'DM Sans',Arial,sans-serif;letter-spacing:1px;pointer-events:none}
+.iv-viewer-footer{display:flex;align-items:center;gap:8px;padding:14px 18px;background:#fff;border-top:1px solid #e8edef;flex-wrap:wrap}
+.iv-viewer-product-picker{display:flex;gap:6px;flex:1;min-width:100%;overflow-x:auto;padding-bottom:7px}
+.iv-viewer-product-picker button{flex:none;padding:8px 10px;background:#f2f5f7;color:#617585;font:600 8px 'DM Sans',Arial,sans-serif}
+.iv-viewer-product-picker button.is-active{background:#e1eaf0;color:#1e4967}
+.iv-viewer-mode{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-height:42px;background:#173a55;color:#fff;font:700 8px 'DM Sans',Arial,sans-serif;letter-spacing:.8px}
+.iv-viewer-mode+.iv-viewer-mode{background:#f0f4f6;color:#23465f}
+.iv-viewer-mode.is-active{box-shadow:inset 0 0 0 1px #6c8da3}
+.iv-camera-stage{position:absolute;inset:0;background:#0d1c28;overflow:hidden}
+.iv-camera-feed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.iv-camera-model{position:absolute;inset:0;pointer-events:none}
+.iv-camera-model canvas{width:100%!important;height:100%!important}
+.iv-camera-status{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:35px;text-align:center;color:#fff;background:#0d1c286e}
+.iv-camera-status strong{font:600 16px Manrope,Arial,sans-serif}
+.iv-camera-status span{max-width:330px;font:400 11px/1.7 'DM Sans',Arial,sans-serif;color:#e0e8ed}
+.iv-camera-guide{position:absolute;z-index:2;left:12%;right:12%;top:50%;height:38%;transform:translateY(-50%);border:1px solid #ffffff80;pointer-events:none;display:flex;align-items:flex-start;justify-content:center}
+.iv-camera-guide span{position:absolute;top:-25px;color:#fff;font:700 7px 'DM Sans',Arial,sans-serif;letter-spacing:1.4px;text-shadow:0 1px 5px #000}
+.iv-camera-disclaimer{position:absolute;z-index:3;bottom:9px;left:5%;right:5%;margin:0;padding:8px 10px;background:#061421a8;color:#f3f6f8;text-align:center;font:400 8px/1.5 'DM Sans',Arial,sans-serif}
+@media(max-width:680px){
+ .iv-hero-image{aspect-ratio:auto!important;height:auto!important;max-height:64svh;object-fit:contain!important;object-position:center;background:#f3f5f6}
+ .iv-hero-picture:has(source[srcset]) .iv-hero-image{aspect-ratio:auto!important}
+ .iv-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}
+ .iv-product-image{height:clamp(150px,43vw,205px)}
+ .iv-product-view-actions{grid-template-columns:1fr;gap:5px}
+ .iv-product-view-actions button{min-height:34px;font-size:7px}
+ .iv-product-card h3{min-height:0}
+ .iv-product-detail{min-height:0}
+ .iv-viewer-layer{padding:0;align-items:end}
+ .iv-viewer-modal{max-height:96svh;width:100%;grid-template-rows:auto minmax(280px,1fr) auto}
+ .iv-viewer-header{padding:15px 17px}
+ .iv-viewer-header h2{font-size:18px}
+ .iv-viewer-stage{height:53svh;min-height:300px}
+ .iv-viewer-footer{padding:10px;gap:6px}
+ .iv-viewer-mode{font-size:7px;min-height:40px;letter-spacing:.3px}
+ .iv-viewer-product-picker button{font-size:7px}
+ .iv-intro-video{object-fit:cover!important;object-position:50% 50%!important}
+ .iv-intro-backdrop{filter:blur(25px) brightness(.28)}
+}
+@media(prefers-reduced-motion:reduce){.iv-mini-3d canvas{animation:none}}
