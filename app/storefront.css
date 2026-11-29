@@ -390,8 +390,9 @@
 
 /* Refinements requested after mobile review */
 @media(max-width:680px){
-  .iv-intro-video{object-fit:contain!important;object-position:center!important;transform:scale(.96);background:transparent}
-  .iv-intro-backdrop{filter:blur(24px) brightness(.3)}
+  .iv-intro{background:linear-gradient(180deg,#0b2d4c 0%,#124f7b 52%,#0b2d4c 100%)}
+  .iv-intro-video{width:100%;height:100%;object-fit:contain!important;object-position:center!important;transform:scale(.88);background:transparent}
+  .iv-intro-backdrop{inset:0;background-size:cover;background-position:center;filter:blur(30px) brightness(.38);opacity:.85}
   .iv-hero-image{width:94%;max-height:68svh;margin:0 auto;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important}
   .iv-hero-picture{background:#eef2f5;overflow:hidden}
 }
