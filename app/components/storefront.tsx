@@ -135,6 +135,17 @@ export default function Storefront() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    fetch("/api/instagram-feed", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : { posts: [] })
+      .then((data: { posts?: Array<{id:string;caption?:string;media_type:string;media_url?:string;thumbnail_url?:string;permalink:string}> }) => {
+        if (!cancelled) setInstagramPosts(data.posts ?? []);
+      })
+      .catch(() => { if (!cancelled) setInstagramPosts([]); });
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
     try {
       const saved = window.localStorage.getItem("inovart-cart-v1");
       if (saved) {
@@ -424,12 +435,21 @@ export default function Storefront() {
             <Instagram size={17} /> @INNOVARTEPUXADORES <ArrowUpRight size={15} />
           </a>
         </div>
-        <a className="iv-instagram-visual" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Abrir Instagram da Inovart">
-          <div className="iv-instagram-tile iv-instagram-tile-one"><span>INOVART</span><b>O detalhe<br />transforma.</b></div>
-          <div className="iv-instagram-tile iv-instagram-tile-two"><span className="iv-tile-metal" /></div>
-          <div className="iv-instagram-tile iv-instagram-tile-three"><span>PUXADORES<br />DOBRADIÇAS<br />FERRAGENS</span></div>
-          <span className="iv-instagram-stamp"><Instagram size={21} /> VER PERFIL</span>
-        </a>
+        <div className="iv-instagram-feed">
+          {instagramPosts.length ? instagramPosts.slice(0,6).map((post) => (
+            <a className="iv-instagram-post" href={post.permalink} key={post.id} target="_blank" rel="noreferrer">
+              {post.media_url || post.thumbnail_url ? <img src={post.media_type === "VIDEO" ? post.thumbnail_url : post.media_url} alt={post.caption?.slice(0,100) || "Publicação da Inovart no Instagram"} loading="lazy" /> : <span>INOVART</span>}
+              <span className="iv-instagram-post-overlay"><Instagram size={18} /> VER PUBLICAÇÃO</span>
+            </a>
+          )) : (
+            <a className="iv-instagram-empty" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+              <Instagram size={30} />
+              <strong>Inspiração direto do Instagram</strong>
+              <span>As publicações mais recentes aparecerão aqui quando a conta profissional estiver conectada.</span>
+              <b>@innovartepuxadores <ArrowUpRight size={15} /></b>
+            </a>
+          )}
+        </div>
       </section>
 
       <section className="iv-final-cta">
