@@ -372,14 +372,6 @@ export default function Storefront() {
                 <span className="iv-product-badge">DESTAQUE</span>
                 <MiniProductPreview modelUrl={assets[product.modelPath]} />
               </div>
-              <div className="iv-product-view-actions">
-                <button type="button" onClick={() => explore3d(product.id, false)}>
-                  <ArrowUpRight size={14} /> EXPLORAR EM 3D
-                </button>
-                <button type="button" onClick={() => explore3d(product.id, true)}>
-                  <span className="iv-camera-dot" /> VER NO MEU ESPAÇO
-                </button>
-              </div>
               <div className="iv-product-card-info">
                 <div className="iv-product-meta">{product.family}</div>
                 <h3>{product.name}</h3>
@@ -390,8 +382,16 @@ export default function Storefront() {
                     <span className="iv-price">{moneyPlaceholder()}</span>
                     <small>VALOR A CONFIRMAR</small>
                   </div>
-                  <button type="button" onClick={() => addToCart(product.id)} aria-label={`Adicionar ${product.name} à sacola`}>
-                    <Plus size={18} />
+                </div>
+                <div className="iv-product-view-actions">
+                  <button type="button" onClick={() => explore3d(product.id, false)}>
+                    <ArrowUpRight size={14} /> EXPLORAR EM 3D
+                  </button>
+                  <button type="button" onClick={() => explore3d(product.id, true)}>
+                    <span className="iv-camera-dot" /> VER NO MEU ESPAÇO
+                  </button>
+                  <button className="iv-add-cart-button" type="button" onClick={() => addToCart(product.id)}>
+                    ADICIONAR AO CARRINHO <ShoppingBag size={15} />
                   </button>
                 </div>
               </div>
