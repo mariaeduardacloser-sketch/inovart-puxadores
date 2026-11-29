@@ -398,3 +398,8 @@
 }
 .iv-camera-status button{margin-top:8px;min-height:44px;padding:0 20px;border:1px solid #ffffff9c;background:#ffffff24;color:#fff;font:700 9px 'DM Sans',Arial,sans-serif;letter-spacing:1px;backdrop-filter:blur(10px)}
 .iv-camera-status button:disabled{opacity:.65}
+
+/* Product cards start with clean, static cutouts; 3D opens only on demand. */
+.iv-product-static-image{position:absolute;inset:8% 9%;width:82%;height:84%;object-fit:contain;display:block;mix-blend-mode:multiply}
+.iv-product-view-actions button{font-size:9px;letter-spacing:.15px}
+@media(max-width:680px){.iv-product-static-image{inset:7% 8%;width:84%;height:86%}.iv-product-view-actions button{font-size:7px}}
