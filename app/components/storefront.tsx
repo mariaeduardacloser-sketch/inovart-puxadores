@@ -22,6 +22,7 @@ const Product3DViewer = dynamic(() => import("./product-3d-viewer"), {
 });
 
 const INSTAGRAM_URL = "https://www.instagram.com/innovartepuxadores/";
+const WHATSAPP_URL = "https://wa.me/5511963357494?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Inovart%20e%20quero%20mais%20informa%C3%A7%C3%B5es.";
 
 const products = [
   {
@@ -116,6 +117,7 @@ export default function Storefront() {
   const [cartReady, setCartReady] = useState(false);
   const [checkoutMessage, setCheckoutMessage] = useState("");
   const [copyMessage, setCopyMessage] = useState("");
+  const [instagramPosts, setInstagramPosts] = useState<Array<{id:string;caption?:string;media_type:string;media_url?:string;thumbnail_url?:string;permalink:string}>>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -327,7 +329,7 @@ export default function Storefront() {
         </div>
         <div className="iv-hero-buttons">
           <a className="iv-button iv-button-dark" href="#mais-vendidos">EXPLORAR PRODUTOS <ArrowDownRight size={16} /></a>
-          <a className="iv-button iv-button-light" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">INSTAGRAM <Instagram size={16} /></a>
+          <a className="iv-button iv-button-light" href={WHATSAPP_URL} target="_blank" rel="noreferrer">FALAR NO WHATSAPP <ArrowUpRight size={16} /></a>
         </div>
       </div>
 
@@ -446,7 +448,7 @@ export default function Storefront() {
             <a href="#iv-3d">Explore em 3D</a>
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a>
           </div>
-          <a className="iv-footer-social" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> @innovartepuxadores</a>
+          <div className="iv-footer-socials"><a className="iv-footer-social" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> @innovartepuxadores</a><a className="iv-footer-social" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a></div>
         </div>
         <div className="iv-footer-bottom">
           <span>© {new Date().getFullYear()} INOVART PUXADORES. TODOS OS DIREITOS RESERVADOS.</span>
@@ -454,7 +456,7 @@ export default function Storefront() {
         </div>
       </footer>
 
-      {cartOpen ? (
+      <a className="iv-whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Falar com a Inovart pelo WhatsApp">WhatsApp</a>\n\n      {cartOpen ? (
         <div className="iv-cart-layer" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setCartOpen(false);
         }}>
