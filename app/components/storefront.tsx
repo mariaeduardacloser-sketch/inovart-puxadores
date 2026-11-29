@@ -366,20 +366,22 @@ export default function Storefront() {
         </div>
       </section>
 
-      <Product3DViewer
-        products={products.map((product) => ({
-          id: product.id,
-          name: product.name,
-          modelPath: product.modelPath,
-          measure: product.measure,
-        }))}
-        assets={assets}
-        activeId={activeModel}
-        onSelect={setActiveModel}
-        open={viewerOpen}
-        initialCameraMode={cameraMode}
-        onClose={() => setViewerOpen(false)}
-      />
+      {viewerOpen ? (
+        <Product3DViewer
+          products={products.map((product) => ({
+            id: product.id,
+            name: product.name,
+            modelPath: product.modelPath,
+            measure: product.measure,
+          }))}
+          assets={assets}
+          activeId={activeModel}
+          onSelect={setActiveModel}
+          open={true}
+          initialCameraMode={cameraMode}
+          onClose={() => setViewerOpen(false)}
+        />
+      ) : null}
 
       <section className="iv-categories-section" id="categorias">
         <div className="iv-section-heading">
