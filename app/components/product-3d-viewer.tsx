@@ -70,34 +70,50 @@ export function MiniProductPreview({ modelUrl }: { modelUrl?: string }) {
 
 function CameraLayer({ modelUrl }: { modelUrl?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let stream: MediaStream | undefined;
-    let cancelled = false;
-    async function start() {
-      if (!navigator.mediaDevices?.getUserMedia) {
-        setError("Este navegador não disponibilizou acesso à câmera. Abra a experiência em um navegador compatível e em uma conexão segura.");
-        return;
-      }
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } } });
-        if (cancelled) { stream.getTracks().forEach((track) => track.stop()); return; }
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          await videoRef.current.play();
-          setReady(true);
-        }
-      } catch {
-        setError("Não foi possível acessar a câmera. Verifique a permissão do navegador e tente novamente.");
-      }
-    }
-    start();
-    return () => {
-      cancelled = true;
-      stream?.getTracks().forEach((track) => track.stop());
-    };
+  const [starting, setStarting] = useState(false);
+
+  useEffect(() => () => {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
   }, []);
+
+  async function startCamera() {
+    if (starting || ready) return;
+    setError("");
+    setStarting(true);
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setError("Seu navegador não liberou o acesso à câmera. Abra o site em Safari ou Chrome atualizado, usando HTTPS.");
+      setStarting(false);
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      });
+      streamRef.current = stream;
+      const video = videoRef.current;
+      if (!video) throw new Error("Não foi possível iniciar a visualização da câmera.");
+      video.srcObject = stream;
+      video.muted = true;
+      video.playsInline = true;
+      await video.play();
+      setReady(true);
+    } catch (cause) {
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+      const name = cause instanceof Error ? cause.name : "";
+      setError(name === "NotAllowedError" || name === "PermissionDeniedError"
+        ? "A permissão da câmera foi bloqueada. Libere a câmera para este site nos Ajustes do navegador e tente novamente."
+        : "Não conseguimos abrir a câmera agora. Feche outros aplicativos que estejam usando a câmera e tente novamente.");
+    } finally {
+      setStarting(false);
+    }
+  }
+
   return (
     <div className="iv-camera-stage">
       <video ref={videoRef} className="iv-camera-feed" autoPlay muted playsInline />
@@ -113,13 +129,22 @@ function CameraLayer({ modelUrl }: { modelUrl?: string }) {
           </Canvas>
         </div>
       ) : null}
-      {!ready ? <div className="iv-camera-status"><Camera size={27} /><strong>{error ? "Câmera indisponível" : "Preparando sua câmera…"}</strong><span>{error || "Permita o acesso à câmera traseira quando o navegador solicitar."}</span></div> : null}
-      <div className="iv-camera-guide"><span>POSICIONE A PEÇA NO AMBIENTE</span><i /></div>
-      <p className="iv-camera-disclaimer">Pré-visualização por câmera. A escala aparente varia conforme a distância e a perspectiva; consulte as medidas técnicas do produto.</p>
+      {!ready ? (
+        <div className="iv-camera-status">
+          <Camera size={27} />
+          <strong>{starting ? "Abrindo câmera…" : error ? "Câmera indisponível" : "Veja como fica no seu ambiente"}</strong>
+          <span>{error || "Toque para ativar a câmera traseira. O navegador vai solicitar sua permissão."}</span>
+          <button type="button" onClick={startCamera} disabled={starting}>
+            {starting ? "AGUARDE…" : error ? "TENTAR NOVAMENTE" : "ATIVAR CÂMERA"}
+          </button>
+        </div>
+      ) : (
+        <div className="iv-camera-guide"><span>POSICIONE A PEÇA NO AMBIENTE</span><i /></div>
+      )}
+      <p className="iv-camera-disclaimer">Pré-visualização por câmera. Para conferir o comprimento, use a medida técnica indicada no produto; a perspectiva pode variar com a distância.</p>
     </div>
   );
 }
-
 export default function Product3DViewer({ products, assets, activeId, onSelect, open, initialCameraMode = false, onClose }: Props) {
   const [cameraMode, setCameraMode] = useState(initialCameraMode);
   const active = products.find((product) => product.id === activeId) ?? products[0];
