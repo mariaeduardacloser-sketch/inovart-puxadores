@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX, X } from "lucide-react";
+import { X } from "lucide-react";
 
 type Props = {
   src?: string;
@@ -11,7 +11,6 @@ type Props = {
 export default function CinematicIntro({ src, poster }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
-  const [muted, setMuted] = useState(true);
 
   useEffect(() => {
     if (!src) return;
@@ -36,11 +35,7 @@ export default function CinematicIntro({ src, poster }: Props) {
     }
   }
 
-  function toggleAudio() {
-    const nextMuted = !muted;
-    setMuted(nextMuted);
-    if (videoRef.current) videoRef.current.muted = nextMuted;
-  }
+
 
   if (!visible || !src) return null;
 
@@ -59,17 +54,13 @@ export default function CinematicIntro({ src, poster }: Props) {
         src={src}
         poster={poster}
         autoPlay
-        muted={muted}
+        muted
         playsInline
         preload="auto"
         onEnded={finish}
         onError={finish}
       />
       <div className="iv-intro-controls">
-        <button type="button" onClick={toggleAudio} aria-label={muted ? "Ativar som" : "Silenciar vídeo"}>
-          {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-          <span>{muted ? "ATIVAR SOM" : "SILENCIAR"}</span>
-        </button>
         <button type="button" onClick={finish} aria-label="Pular abertura">
           <span>PULAR ABERTURA</span>
           <X size={17} />
