@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 const allowedPaths = new Set([
   "inovart/abertura.mp4",
   "inovart/hero.jpg",
+  "inovart/hero-mobile.jpg",
   "inovart/logo.png",
   "inovart/favicon.png",
   "inovart/models/puxador-sophia.glb",

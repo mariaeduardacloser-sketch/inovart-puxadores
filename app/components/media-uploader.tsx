@@ -26,6 +26,39 @@ function toPng(source: HTMLCanvasElement): Promise<Blob> {
   });
 }
 
+async function makeMobileHero(file: File): Promise<File> {
+  const image = await createImageBitmap(file);
+  const targetAspect = 4 / 3;
+  let sx = 0;
+  let sy = 0;
+  let sw = image.width;
+  let sh = image.height;
+
+  if (image.width / image.height > targetAspect) {
+    sw = Math.round(image.height * targetAspect);
+    sx = Math.round((image.width - sw) / 2);
+  } else {
+    sh = Math.round(image.width / targetAspect);
+    sy = Math.round((image.height - sh) / 2);
+  }
+
+  const output = document.createElement("canvas");
+  output.width = sw;
+  output.height = sh;
+  const context = output.getContext("2d");
+  if (!context) throw new Error("Não foi possível preparar a versão mobile do banner.");
+  context.drawImage(image, sx, sy, sw, sh, 0, 0, sw, sh);
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    output.toBlob(
+      (result) => result ? resolve(result) : reject(new Error("Falha ao gerar o banner mobile.")),
+      "image/jpeg",
+      0.9
+    );
+  });
+  image.close();
+  return new File([blob], "hero-mobile.jpg", { type: "image/jpeg" });
+}
+
 async function makeTransparentLogo(file: File, symbolOnly = false): Promise<File> {
   const image = await createImageBitmap(file);
   const source = document.createElement("canvas");
@@ -45,47 +78,47 @@ async function makeTransparentLogo(file: File, symbolOnly = false): Promise<File
   }
   sourceContext.putImageData(pixels, 0, 0);
 
-  let left = 0;
-  let top = 0;
-  let width = source.width;
-  let height = source.height;
-
-  if (symbolOnly) {
-    // Crop the isolated IP monogram from the center of the supplied logo artwork.
-    left = Math.round(source.width * 0.40);
-    top = Math.round(source.height * 0.35);
-    width = Math.round(source.width * 0.22);
-    height = Math.round(source.height * 0.17);
-  } else {
-    const cleaned = sourceContext.getImageData(0, 0, source.width, source.height).data;
-    let minX = source.width;
-    let minY = source.height;
-    let maxX = 0;
-    let maxY = 0;
-    for (let y = 0; y < source.height; y += 1) {
-      for (let x = 0; x < source.width; x += 1) {
-        if (cleaned[(y * source.width + x) * 4 + 3] > 12) {
-          minX = Math.min(minX, x);
-          minY = Math.min(minY, y);
-          maxX = Math.max(maxX, x);
-          maxY = Math.max(maxY, y);
-        }
-      }
-    }
-    const padX = Math.round(source.width * 0.025);
-    const padY = Math.round(source.height * 0.025);
-    left = Math.max(0, minX - padX);
-    top = Math.max(0, minY - padY);
-    width = Math.min(source.width - left, maxX - minX + padX * 2);
-    height = Math.min(source.height - top, maxY - minY + padY * 2);
-  }
-
   const output = document.createElement("canvas");
-  output.width = width;
-  output.height = height;
   const context = output.getContext("2d");
   if (!context) throw new Error("Não foi possível preparar a logo.");
-  context.drawImage(source, left, top, width, height, 0, 0, width, height);
+
+  if (symbolOnly) {
+    const left = Math.round(source.width * 0.40);
+    const top = Math.round(source.height * 0.35);
+    const width = Math.round(source.width * 0.22);
+    const height = Math.round(source.height * 0.17);
+    output.width = width;
+    output.height = height;
+    context.drawImage(source, left, top, width, height, 0, 0, width, height);
+  } else {
+    // Horizontal lockup: the original IP monogram at left and the exact
+    // INOVART / PUXADORES lettering at right, with the black background removed.
+    output.width = 660;
+    output.height = 220;
+    context.drawImage(
+      source,
+      Math.round(source.width * 0.40),
+      Math.round(source.height * 0.35),
+      Math.round(source.width * 0.22),
+      Math.round(source.height * 0.17),
+      0,
+      5,
+      215,
+      210
+    );
+    context.drawImage(
+      source,
+      Math.round(source.width * 0.295),
+      Math.round(source.height * 0.49),
+      Math.round(source.width * 0.39),
+      Math.round(source.height * 0.09),
+      222,
+      52,
+      425,
+      122
+    );
+  }
+
   const blob = await toPng(output);
   image.close();
   return new File([blob], symbolOnly ? "favicon.png" : "logo.png", { type: "image/png" });
@@ -143,10 +176,17 @@ export default function MediaUploader() {
             makeTransparentLogo(file, true),
           ]);
           await sendFile("inovart/logo.png", logo);
-          nextStatus.logo = "Logo enviada";
+          nextStatus.logo = "Logo horizontal enviada";
           setStatus({ ...nextStatus });
           await sendFile("inovart/favicon.png", favicon);
-          nextStatus.logo = "Logo e favicon enviados";
+          nextStatus.logo = "Logo e favicon IP enviados";
+        } else if (field.key === "hero") {
+          const mobile = await makeMobileHero(file);
+          await sendFile("inovart/hero.jpg", file);
+          nextStatus.hero = "Banner desktop enviado";
+          setStatus({ ...nextStatus });
+          await sendFile("inovart/hero-mobile.jpg", mobile);
+          nextStatus.hero = "Banners desktop e mobile enviados";
         } else {
           await sendFile(field.path, file);
           nextStatus[field.key] = "Enviado";

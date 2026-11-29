@@ -18,6 +18,7 @@
 .iv-cart-trigger b{width:22px;height:22px;display:grid;place-items:center;background:#183c58;color:#fff;border-radius:50%;font-size:9px}
 .iv-menu-trigger{display:none;color:#18384e}
 .iv-hero{width:100%;position:relative;background:#eef2f5;line-height:0}
+.iv-hero-picture{display:block;width:100%;line-height:0}
 .iv-hero-image{width:100%;height:auto;display:block;aspect-ratio:8/3;object-fit:cover;object-position:center}
 .iv-hero-placeholder{aspect-ratio:8/3;min-height:260px;position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(120deg,#f8fafb,#e7edf1 52%,#f9fafb)}
 .iv-hero-placeholder:before,.iv-hero-placeholder:after{content:"";position:absolute;border-radius:50%;border:1px solid #c2d0d9;aspect-ratio:1}
@@ -240,7 +241,8 @@
  .iv-cart-trigger{gap:6px;font-size:0}
  .iv-cart-trigger svg{width:20px;height:20px}
  .iv-menu-trigger{display:flex;align-items:center;padding:5px}
- .iv-hero-image{aspect-ratio:8/3;object-fit:contain;background:#f0f3f5}
+ .iv-hero-image{aspect-ratio:8/3;object-fit:cover;background:#f0f3f5}
+ .iv-hero-picture:has(source[srcset]) .iv-hero-image{aspect-ratio:4/3}
  .iv-hero-placeholder{aspect-ratio:8/3;min-height:180px}
  .iv-hero-placeholder-copy>span{font-size:8px;letter-spacing:.25em}
  .iv-hero-placeholder-copy strong{font-size:clamp(24px,8vw,34px);letter-spacing:.08em}

@@ -299,7 +299,12 @@ export default function Storefront() {
 
       <section className="iv-hero" aria-label="O detalhe que transforma seus móveis">
         {heroImage ? (
-          <img className="iv-hero-image" src={heroImage} alt="Puxadores e ferragens Inovart em acabamentos cromado e dourado" fetchPriority="high" />
+          <picture className="iv-hero-picture">
+            {assets["inovart/hero-mobile.jpg"] ? (
+              <source media="(max-width: 680px)" srcSet={assets["inovart/hero-mobile.jpg"]} />
+            ) : null}
+            <img className="iv-hero-image" src={heroImage} alt="Puxadores e ferragens Inovart em acabamentos cromado e dourado" fetchPriority="high" />
+          </picture>
         ) : (
           <div className="iv-hero-placeholder">
             <div className="iv-hero-product iv-hero-product-a" />
