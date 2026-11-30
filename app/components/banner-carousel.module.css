@@ -1,8 +1,8 @@
 .carousel{position:relative;background:#f4eee8;overflow:hidden;color:#263b49;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw)}
-.track{position:relative;width:100%;aspect-ratio:16/9;min-height:0}
+.track{position:relative;width:100%;height:auto;aspect-ratio:auto;min-height:0}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease;display:flex;align-items:center;justify-content:center}
-.active{position:relative;opacity:1;visibility:visible}
-.bannerImage{display:block;width:100%;height:100%;max-height:none;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#f4eee8}
+.active{position:relative;inset:auto;opacity:1;visibility:visible}
+.bannerImage{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:unset;object-position:center;background:transparent}
 .brandSlide{width:100%;min-height:clamp(430px,48vw,680px);height:100%;padding:5.5% 7.2%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2%;background:linear-gradient(112deg,#fbfcfd 0%,#f3f6f8 47%,#dce5ec 100%);position:relative;overflow:hidden}
 .brandCopy{z-index:1;max-width:570px}
 .eyebrow{font-size:9px;letter-spacing:2px;font-weight:700;color:#71808c;display:flex;align-items:center;gap:10px}
@@ -31,9 +31,10 @@
 .counter i{font-style:normal;color:#9aa8b1;margin:0 4px}
 @media(max-width:650px){
  .carousel{width:100%;max-width:100%;margin-left:0}
- .track{aspect-ratio:16/9;min-height:0}
+ .track{width:100%;height:auto;aspect-ratio:auto;min-height:0}
  .slide{min-height:0}
- .bannerImage{width:100%;height:100%;max-height:none;aspect-ratio:16/9;object-fit:contain;object-position:center}
+ .active{position:relative}
+ .bannerImage{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:unset;object-position:center}
  .brandSlide{min-height:590px;height:auto;padding:52px 7% 64px;grid-template-columns:1fr;gap:0;align-content:start}
  .brandCopy h1{font-size:clamp(42px,11vw,56px);letter-spacing:-3px;margin:22px 0 15px}
  .brandCopy p{font-size:12px;line-height:1.75;max-width:330px;margin-bottom:24px}
@@ -44,9 +45,5 @@
  .caption strong{font-size:12px}
  .scroll{display:none}
  .controls{display:none}
- .controls>button{width:30px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){.slide,.controls>button,.dots button{transition:none}}
-
-/* Preserve the original homepage hero as the carousel's first slide. */
-.originalHeroSlide{display:block;}
