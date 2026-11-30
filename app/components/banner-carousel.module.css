@@ -46,3 +46,6 @@
  .controls>button{width:30px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){.slide,.controls>button,.dots button{transition:none}}
+
+/* Preserve the original homepage hero as the carousel's first slide. */
+.originalHeroSlide{display:block;}
