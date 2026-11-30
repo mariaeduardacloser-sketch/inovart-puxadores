@@ -23,7 +23,7 @@ const Product3DViewer = dynamic(() => import("./product-3d-viewer"), {
 });
 
 
-const INSTAGRAM_URL = "https://www.instagram.com/innovartepuxadores/";
+const INSTAGRAM_URL = "https://www.instagram.com/inovartepuxadores/";
 const WHATSAPP_URL = "https://wa.me/5511963357494?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Inovart%20e%20quero%20mais%20informa%C3%A7%C3%B5es.";
 
 const products = [
@@ -286,7 +286,7 @@ export default function Storefront() {
         <span>DESIGN · FUNCIONALIDADE · PERSONALIDADE</span>
         <span>INOVART PUXADORES</span>
         <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-          <Instagram size={13} /> @innovartepuxadores
+          <Instagram size={13} /> @inovartepuxadores
         </a>
       </div>
 
@@ -334,7 +334,6 @@ export default function Storefront() {
           {products.map((product, index) => (
             <article className="iv-product-card" key={product.id}>
               <div className="iv-product-image">
-                <span className="iv-product-index">0{index + 1}</span>
                 <span className="iv-product-badge">DESTAQUE</span>
                 <img className="iv-product-static-image" src={product.imagePath} alt={product.name} loading="lazy" />
               </div>
@@ -414,7 +413,7 @@ export default function Storefront() {
           <h2>O universo Inovart<br /><em>também está no Instagram.</em></h2>
           <p>Acompanhe novidades, referências e detalhes que inspiram novos projetos.</p>
           <a className="iv-button iv-button-dark" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-            <Instagram size={17} /> @INNOVARTEPUXADORES <ArrowUpRight size={15} />
+            <Instagram size={17} /> @INOVARTEPUXADORES <ArrowUpRight size={15} />
           </a>
         </div>
         <div className="iv-instagram-feed">
@@ -428,7 +427,7 @@ export default function Storefront() {
               <Instagram size={30} />
               <strong>Inspiração direto do Instagram</strong>
               <span>As publicações mais recentes aparecerão aqui quando a conta profissional estiver conectada.</span>
-              <b>@innovartepuxadores <ArrowUpRight size={15} /></b>
+              <b>@inovartepuxadores <ArrowUpRight size={15} /></b>
             </a>
           )}
         </div>
@@ -450,7 +449,7 @@ export default function Storefront() {
             <a href="#iv-3d">Explore em 3D</a>
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a>
           </div>
-          <div className="iv-footer-socials"><a className="iv-footer-social" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> @innovartepuxadores</a><a className="iv-footer-social" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a></div>
+          <div className="iv-footer-socials"><a className="iv-footer-social" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> @inovartepuxadores</a><a className="iv-footer-social" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a></div>
         </div>
         <div className="iv-footer-bottom">
           <span>© {new Date().getFullYear()} INOVART PUXADORES. TODOS OS DIREITOS RESERVADOS.</span>
