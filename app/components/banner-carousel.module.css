@@ -30,7 +30,8 @@
 .counter{font:600 9px Manrope;letter-spacing:1px}
 .counter i{font-style:normal;color:#9aa8b1;margin:0 4px}
 @media(max-width:650px){
- .carousel{width:100%;max-width:100%;margin-left:0}\n .track{min-height:0}
+ .carousel{width:100%;max-width:100%;margin-left:0}
+ .track{min-height:0}
  .slide{min-height:0}
  .bannerImage{width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:contain}
  .brandSlide{min-height:590px;height:auto;padding:52px 7% 64px;grid-template-columns:1fr;gap:0;align-content:start}
