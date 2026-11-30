@@ -16,7 +16,7 @@ export default function BannerCarousel() {
 
   useEffect(() => {
     if (paused) return;
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6500);
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 4000);
     return () => window.clearInterval(timer);
   }, [paused]);
 
