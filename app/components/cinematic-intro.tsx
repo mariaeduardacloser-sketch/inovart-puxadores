@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import styles from "./cinematic-intro.module.css";
 
 type Props = {
   src?: string;
@@ -19,7 +20,6 @@ export default function CinematicIntro({ src, poster }: Props) {
     } catch {
       // Storage may be blocked; the intro still works for this page view.
     }
-
     setVisible(true);
     const timer = window.setTimeout(finish, 30000);
     return () => window.clearTimeout(timer);
@@ -35,22 +35,14 @@ export default function CinematicIntro({ src, poster }: Props) {
     }
   }
 
-
-
   if (!visible || !src) return null;
 
   return (
-    <div className="iv-intro" role="dialog" aria-label="Abertura Inovart">
-      {poster ? (
-        <div
-          className="iv-intro-backdrop"
-          style={{ backgroundImage: `url("${poster}")` }}
-          aria-hidden="true"
-        />
-      ) : null}
+    <div className={styles.overlay} role="dialog" aria-label="Abertura Inovart">
+      {poster ? <div className={styles.backdrop} style={{ backgroundImage: `url("${poster}")` }} aria-hidden="true" /> : null}
       <video
         ref={videoRef}
-        className="iv-intro-video"
+        className={styles.video}
         src={src}
         poster={poster}
         autoPlay
@@ -60,7 +52,8 @@ export default function CinematicIntro({ src, poster }: Props) {
         onEnded={finish}
         onError={finish}
       />
-      <div className="iv-intro-controls">
+      <div className={styles.shade} aria-hidden="true" />
+      <div className={styles.controls}>
         <button type="button" onClick={finish} aria-label="Pular abertura">
           <span>PULAR ABERTURA</span>
           <X size={17} />
