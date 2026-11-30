@@ -176,11 +176,11 @@ export default function Product3DViewer({ products, assets, activeId, onSelect, 
                     <Suspense fallback={<Html center><span className="iv-model-loading">CARREGANDO MODELO…</span></Html>}>
                       <ProductModel url={modelUrl}/><Environment preset="studio"/>
                     </Suspense>
-                    <OrbitControls enablePan={false} enableRotate enableZoom enableDamping dampingFactor={.08} minDistance={1.3} maxDistance={8}/>
+                    <OrbitControls enablePan={false} enableRotate enableZoom={false} enableDamping dampingFactor={.08}/>
                   </Canvas>
                 </ModelBoundary>
               ) : <div className="iv-3d-fallback"><Box size={32}/><strong>Modelo 3D em preparação</strong><span>O arquivo deste produto ainda não foi localizado na biblioteca de mídia.</span></div>}
-              <div className="iv-viewer-hint"><Rotate3D size={14}/> ARRASTE PARA GIRAR · PINÇA PARA APROXIMAR</div>
+              <div className="iv-viewer-hint"><Rotate3D size={14}/> ARRASTE PARA GIRAR · ESCALA FIXA</div>
             </>
           )}
         </div>
