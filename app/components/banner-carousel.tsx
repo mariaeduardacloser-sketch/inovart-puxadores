@@ -29,7 +29,7 @@ export default function BannerCarousel() {
       onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
       <div className={styles.track} aria-live="off">
         {slides.map((slide, index) => (
-          <article key={slide.id} className={`${styles.slide} ${slide.kind === "brand" ? styles.originalHeroSlide : ""} ${index === active ? styles.active : ""}`}
+          <article key={slide.id} className={`${styles.slide} ${index === active ? styles.active : ""}`}
             aria-hidden={index !== active}>
             {slide.kind === "image" ? (
               <img className={styles.bannerImage} src={slide.src} alt={slide.alt} />
