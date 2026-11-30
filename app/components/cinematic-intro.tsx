@@ -53,6 +53,11 @@ export default function CinematicIntro({ src, poster }: Props) {
         onError={finish}
       />
       <div className={styles.shade} aria-hidden="true" />
+      <div className={styles.copy}>
+        <p className={styles.eyebrow}>INOVART PUXADORES</p>
+        <h1>Bem-vindo ao universo Inovart.<br /><em>Onde cada detalhe transforma ambientes.</em></h1>
+        <p className={styles.subtitle}>Puxadores, dobradiças e ferragens para dar vida aos seus projetos.</p>
+      </div>
       <div className={styles.controls}>
         <button type="button" onClick={finish} aria-label="Pular abertura">
           <span>PULAR ABERTURA</span>
