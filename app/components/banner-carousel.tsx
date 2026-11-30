@@ -5,7 +5,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import styles from "./banner-carousel.module.css";
 
 const slides = [
-  { id: "brand", kind: "brand" as const, label: "O extraordinário mora nos detalhes" },
+  { id: "banner1", kind: "image" as const, src: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/WhatsApp%20Image%202026-11-27%20at%2014.39.51.jpeg", alt: "O detalhe que transforma seus móveis — puxadores dourados e prateados Inovart", label: "O detalhe que transforma seus móveis" },
   { id: "banner2", kind: "image" as const, src: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/banner2.png", alt: "Banner promocional Inovart — condições especiais", label: "Condições especiais" },
   { id: "banner3", kind: "image" as const, src: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/banner3.png", alt: "Banner institucional Inovart — compra segura e entrega rápida para todo o Brasil", label: "Confiança em cada compra" },
 ];
