@@ -5,9 +5,20 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import styles from "./banner-carousel.module.css";
 
 const slides = [
-  { id: "banner1", kind: "image" as const, src: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/WhatsApp%20Image%202026-11-27%20at%2014.39.51.jpeg", alt: "O detalhe que transforma seus móveis — puxadores dourados e prateados Inovart", label: "O detalhe que transforma seus móveis" },
-  { id: "banner2", kind: "image" as const, src: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/banner2.png", alt: "Banner promocional Inovart — condições especiais", label: "Condições especiais" },
-  { id: "banner3", kind: "image" as const, src: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/banner3.png", alt: "Banner institucional Inovart — compra segura e entrega rápida para todo o Brasil", label: "Confiança em cada compra" },
+  {
+    id: "banner1",
+    desktopSrc: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/banner1-1920x700-dekstop.png",
+    mobileSrc: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/banner1-750x500-mobile.png",
+    alt: "Banner principal Inovart",
+    label: "Destaque Inovart",
+  },
+  {
+    id: "banner3",
+    desktopSrc: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/banner3-1970x700-dekstop.png",
+    mobileSrc: "https://raw.githubusercontent.com/mariaeduardacloser-sketch/inovart-puxadores/main/banner3-750x500-mobile.png",
+    alt: "Segundo banner institucional Inovart",
+    label: "Destaque institucional",
+  },
 ];
 
 export default function BannerCarousel() {
@@ -31,37 +42,10 @@ export default function BannerCarousel() {
         {slides.map((slide, index) => (
           <article key={slide.id} className={`${styles.slide} ${index === active ? styles.active : ""}`}
             aria-hidden={index !== active}>
-            {slide.kind === "image" ? (
-              <img className={styles.bannerImage} src={slide.src} alt={slide.alt} />
-            ) : (
-              <section className="hero">
-                <div className="hero-copy">
-                  <div className="eyebrow"><span /> DESIGN • ARQUITETURA • DETALHES</div>
-                  <h1>O extraordinário<br />mora nos <em>detalhes.</em></h1>
-                  <p>Um encontro entre forma, matéria e função. Descubra ferragens que dão personalidade aos espaços.</p>
-                  <a className="primary-link" href="#colecoes">EXPLORE A INOVART <ArrowUpRight size={16} /></a>
-                  <div className="hero-foot">
-                    <span>01 — 04</span>
-                    <span className="scroll-hint"><ArrowDown size={14} /> ROLE PARA DESCOBRIR</span>
-                  </div>
-                </div>
-                <div className="hero-visual">
-                  <div className="hero-orbit orbit-one" />
-                  <div className="hero-orbit orbit-two" />
-                  <div className="hero-door">
-                    <div className="door-panel" />
-                    <div className="door-handle"><span /></div>
-                    <div className="door-shadow" />
-                  </div>
-                  <div className="visual-caption">
-                    <span>FORMA & FUNÇÃO</span>
-                    <b>Uma nova perspectiva<br />para cada ambiente.</b>
-                  </div>
-                  <div className="visual-index">I / 2026</div>
-                </div>
-                <div className="hero-bottom-line" />
-              </section>
-            )}
+            <picture>
+              <source media="(max-width: 768px)" srcSet={slide.mobileSrc} />
+              <img className={styles.bannerImage} src={slide.desktopSrc} alt={slide.alt} />
+            </picture>
           </article>
         ))}
       </div>
