@@ -33,7 +33,7 @@ class ModelBoundary extends Component<{ children: ReactNode; fallback: ReactNode
 function ProductModel({ url }: { url: string }) {
   const { scene } = useGLTF(url);
   const model = useMemo(() => scene.clone(true), [scene]);
-  return <Bounds fit clip observe margin={1.3}><Center><primitive object={model} /></Center></Bounds>;
+  return <Bounds fit clip observe margin={1.3}><Center><group rotation={[0, Math.PI / 2, 0]}><primitive object={model} /></group></Center></Bounds>;
 }
 
 export function MiniProductPreview({ modelUrl }: { modelUrl?: string }) {
@@ -119,7 +119,7 @@ function CameraLayer({ modelUrl }: { modelUrl?: string }) {
       <video ref={videoRef} className="iv-camera-feed" autoPlay muted playsInline />
       {ready && modelUrl ? (
         <div className="iv-camera-model">
-          <Canvas camera={{ position: [0, 0, 3.4], fov: 38 }} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} dpr={[1, 1.25]}>
+          <Canvas camera={{ position: [0, 0, 3.4], fov: 38 }} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} dpr={[1, 1.25]} style={{ touchAction: "none" }}>
             <ambientLight intensity={1.55} />
             <directionalLight position={[3, 4, 5]} intensity={2.2} />
             <Suspense fallback={null}>
@@ -176,7 +176,7 @@ export default function Product3DViewer({ products, assets, activeId, onSelect, 
                     <Suspense fallback={<Html center><span className="iv-model-loading">CARREGANDO MODELO…</span></Html>}>
                       <ProductModel url={modelUrl}/><Environment preset="studio"/>
                     </Suspense>
-                    <OrbitControls enablePan={false} enableDamping dampingFactor={.08} autoRotate autoRotateSpeed={.45} minDistance={1.3} maxDistance={8}/>
+                    <OrbitControls enablePan={false} enableRotate enableZoom enableDamping dampingFactor={.08} minDistance={1.3} maxDistance={8}/>
                   </Canvas>
                 </ModelBoundary>
               ) : <div className="iv-3d-fallback"><Box size={32}/><strong>Modelo 3D em preparação</strong><span>O arquivo deste produto ainda não foi localizado na biblioteca de mídia.</span></div>}
