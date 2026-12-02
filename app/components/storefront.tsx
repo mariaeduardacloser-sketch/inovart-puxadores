@@ -76,7 +76,9 @@ const categories = [
   { number: "01", title: "Puxadores", copy: "Detalhes que transformam o móvel.", image: "pull" },
   { number: "02", title: "Dobradiças", copy: "Movimento preciso em cada abertura.", image: "hinge" },
   { number: "03", title: "Ferragens", copy: "Soluções funcionais para seus projetos.", image: "hardware" },
-  { number: "04", title: "Acessórios para móveis", copy: "Pés, suportes e acabamentos.", image: "accessory" },
+  { number: "04", title: "Ganchos", copy: "Praticidade e organização nos detalhes.", image: "accessory" },
+  { number: "05", title: "Corrediças", copy: "Deslizamento suave para gavetas.", image: "hardware" },
+  { number: "06", title: "Kits", copy: "Conjuntos prontos para seus projetos.", image: "pull" },
 ];
 
 type Assets = Record<string, string>;
@@ -296,6 +298,7 @@ export default function Storefront() {
           <a href="#mais-vendidos" onClick={() => setMobileMenuOpen(false)}>Mais vendidos</a>
           <a href="#categorias" onClick={() => setMobileMenuOpen(false)}>Categorias</a>
           <a href="#iv-3d" onClick={() => setMobileMenuOpen(false)}>Explore em 3D</a>
+          <a href="#catalogo" onClick={() => setMobileMenuOpen(false)}>Todos os produtos</a>
           <a href="#instagram" onClick={() => setMobileMenuOpen(false)}>Instagram</a>
         </nav>
         <div className="iv-header-actions">
@@ -392,7 +395,7 @@ export default function Storefront() {
         </div>
         <div className="iv-category-grid">
           {categories.map((category) => (
-            <a className="iv-category-card" href="#mais-vendidos" key={category.number}>
+            <a className="iv-category-card" href="#catalogo" key={category.number}>
               <div className={`iv-category-art iv-category-art-${category.image}`}>
                 <span />
                 <i />
@@ -446,6 +449,7 @@ export default function Storefront() {
           <div className="iv-footer-links">
             <a href="#mais-vendidos">Mais vendidos</a>
             <a href="#categorias">Categorias</a>
+            <a href="#catalogo">Todos os produtos</a>
             <a href="#iv-3d">Explore em 3D</a>
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a>
           </div>
