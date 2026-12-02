@@ -95,7 +95,7 @@ export default function CatalogSection() {
                 {item.variants.length > 0 ? (
                   <div className="iv-catalog-variants">
                     <span>Variações disponíveis</span>
-                    <div>{item.variants.map((variant, index) => <span key={index}>{variant.options.map((option) => option.value).join(" / ")}</span>)}</div>
+                    <div>{item.variants.map((variant, index) => <span className="iv-catalog-variant" key={index}><b>{variant.options.map((option) => option.value).join(" / ")}</b>{variant.salePrice != null || variant.price != null ? <small>{money(variant.salePrice ?? variant.price)}</small> : null}</span>)}</div>
                   </div>
                 ) : null}
                 <details className="iv-catalog-description">
