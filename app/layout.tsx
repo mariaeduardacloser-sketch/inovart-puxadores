@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./storefront.css";
+import "./catalog.css";
 
 export const metadata: Metadata = {
   title: "Inovart Puxadores | Detalhes que transformam ambientes",
