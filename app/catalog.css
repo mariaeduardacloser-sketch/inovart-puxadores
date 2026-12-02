@@ -40,3 +40,5 @@
 @media(max-width:1050px){.iv-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.iv-catalog-section{padding:65px 6%}.iv-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 10px}.iv-catalog-info{padding:13px 11px}.iv-catalog-info h3{font-size:11px;min-height:48px}.iv-catalog-price strong{font-size:13px}.iv-catalog-variants>div>span{font-size:7px}.iv-catalog-contact{font-size:7px;padding:11px 9px}}
 @media(max-width:390px){.iv-catalog-grid{grid-template-columns:1fr}.iv-catalog-image{aspect-ratio:1.5}.iv-catalog-info h3{min-height:0}}
+
+.iv-catalog-variant{display:flex!important;flex-direction:column;gap:3px}.iv-catalog-variant b{font:500 8px 'DM Sans',Arial,sans-serif}.iv-catalog-variant small{color:#294f67;font:700 8px 'DM Sans',Arial,sans-serif}
