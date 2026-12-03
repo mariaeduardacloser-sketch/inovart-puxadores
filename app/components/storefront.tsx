@@ -278,12 +278,11 @@ export default function Storefront() {
 
   const introVideo = "/abertura-desktop%20.mp4";
   const introVideoMobile = "/abertura-mobile.mp4";
-  const heroImage = assets["inovart/hero.jpg"];
   const logoImage = assets["inovart/logo.png"];
 
   return (
     <main className="iv-site" id="inicio">
-      <CinematicIntro src={introVideo} mobileSrc={introVideoMobile} poster={heroImage} />
+      <CinematicIntro src={introVideo} mobileSrc={introVideoMobile} />
 
       <div className="iv-topline">
         <span>DESIGN · FUNCIONALIDADE · PERSONALIDADE</span>
