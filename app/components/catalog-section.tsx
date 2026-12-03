@@ -59,7 +59,8 @@ export default function CatalogSection() {
     const n = name.toLocaleLowerCase("pt-BR");
     if (n.includes("clean")) return "/products/puxador%20clean%20.WEBP";
     if (n.includes("aço escovado") || n.includes("aco escovado")) return "/products/puxador%20ac%CC%A7o%20escovado.WEBP";
-    if (n.includes("cristal") || n.includes("sophia")) return "/products/sophia.png";
+    if (n.includes("cristal")) return "/products/puxador%20cristal%201.WEBP";
+    if (n.includes("sophia")) return "/products/sophia.png";
     if (n.includes("abs")) return "/products/puxador%20abs.WEBP";
     if (n.includes("alça") || n.includes("alca") || n.includes("192mm") || n.includes("evidence")) return "/products/puxador%20alc%CC%A7a%20192mm%20dourado.WEBP";
     if (n.includes("entrada") || n.includes("chave")) return "/products/puxador%20entrada%20chave%20.WEBP";
@@ -69,7 +70,8 @@ export default function CatalogSection() {
       if (n.includes("branca")) return "/products/dobradic%CC%A7a%20branca%20reta%20baixa%20.WEBP";
       return "/products/dobradica%20reta%2026mm.WEBP";
     }
-    if (n.includes("cabideiro") || n.includes("gancho") || n.includes("flor de lis")) return "/products/suporte%20cabideiro%20aberto%20.WEBP";
+    if (n.includes("flor de lis")) return "/products/flordelis.png";
+    if (n.includes("cabideiro") || n.includes("gancho")) return "/products/suporte%20cabideiro%20aberto%20.WEBP";
     if (n.includes("corrediça") || n.includes("corredica")) return "/products/corredic%CC%A7as.WEBP";
     if (n.includes("colonial") || n.includes("flor rústica") || n.includes("flor rustica")) return "/products/colonial.png";
     if (n.includes("puxador")) return "/products/puxador%20clean%20.WEBP";
