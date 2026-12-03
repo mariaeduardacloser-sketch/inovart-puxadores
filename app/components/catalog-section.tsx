@@ -51,11 +51,17 @@ export default function CatalogSection() {
   }), [items, activeCategory, query]);
 
   const money = (value: number | null) => value == null ? "" : value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  // Imagens originais/arquivos já existentes no projeto. Novas URLs entram aqui
-  // somente depois de serem confirmadas para o produto correspondente.
+  // Fotos de produto verificadas em páginas da própria Inovart ou em referências
+  // de fornecedor com modelo/descrição compatíveis. A área visual é padronizada em 1:1.
   const imageFor = (name: string): string | null => {
     const normalized = name.toLocaleLowerCase("pt-BR");
     if (normalized.includes("ponto bolinha")) return "https://dcdn-us.mitiendanube.com/stores/008/567/850/products/164261-03e1f67d0e4c27879d17962220055116-1024-1024.webp";
+    if (normalized.includes("pé de canto") || normalized.includes("pe de canto")) return "https://img.markferragens.com.br/imagens/7063/2-pe-fixo-de-canto-cromado-100-mm-de-aco-maxima-k7gtqjxntk.png?w=800&h=800&r=10";
+    if (normalized.includes("ares")) return "https://images.tcdn.com.br/img/img_prod/1365076/puxador_para_moveis_ares_preto_fosco_96_e_128mm_akeo_1727_1_5869216b71d133dbfc0e4c7199fe6ee6.jpg";
+    if (normalized.includes("dobradiça curva") && normalized.includes("26")) return "https://img.markferragens.com.br/imagens/6825/2-dobradica-al2-alta-c-calco-3mm-cwceu68tceo.png?w=800&h=800&r=10";
+    if (normalized.includes("dobradiça reta") && normalized.includes("26")) return "https://media.adeo.com/mkp/eb71daa105212915c7017644025c6f27/media.jpeg?fit=bounds&format=jpg&height=650&quality=80&width=650";
+    if (normalized.includes("puxador colonial luiz xv")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/0739c28654ff53b19e7b4339907eb686.webp";
+    if (normalized.includes("aço escovado") && normalized.includes("288")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/c5b2cdfcab4d0b7c8821ea0c29ab447d.webp";
     if (normalized.includes("sophia")) return "/products/sophia.png";
     if (normalized.includes("evidence")) return "/products/bertolini.png";
     if (normalized.includes("flor colonial") || normalized.includes("flor rústica") || normalized.includes("flor rustica")) return "/products/colonial.png";
@@ -94,8 +100,8 @@ export default function CatalogSection() {
         <div className="iv-catalog-grid">
           {filtered.map((item) => (
             <article className="iv-catalog-card" key={item.id}>
-              <div className="iv-catalog-image">
-                {imageFor(item.name) ? <img src={imageFor(item.name)!} alt={item.name} loading="lazy" /> : <div className="iv-catalog-placeholder"><PackageOpen size={27} strokeWidth={1.2} /><span>IMAGEM EM BREVE</span></div>}
+              <div className="iv-catalog-image" style={{ aspectRatio: "1 / 1", backgroundColor: "#fff" }}>
+                {imageFor(item.name) ? <img src={imageFor(item.name)!} alt={item.name} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "contain", backgroundColor: "#fff", padding: "7%", boxSizing: "border-box" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={27} strokeWidth={1.2} /><span>IMAGEM EM BREVE</span></div>}
                 <span className="iv-catalog-category">{item.categories[0]}</span>
               </div>
               <div className="iv-catalog-info">
