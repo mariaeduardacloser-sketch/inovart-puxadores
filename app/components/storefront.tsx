@@ -433,18 +433,17 @@ export default function Storefront() {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12 }}>
                 
                 {[
-                  { image: "/products/puxadores%20.JPG", label: "Puxadores em madeira natural" },
-                  { image: "/products/dobradic%CC%A7as.AVIF", label: "Guarda-roupa com puxadores em madeira" },
-                  { image: "/products/ferragens.WEBP", label: "Detalhe de dobradiça" },
-                  { image: "/products/ganchos.WEBP", label: "Ferragens em armários de madeira" },
-                  { image: "/products/corredic%CC%A7as.WEBP", label: "Puxadores em acabamento dourado" },
-                  { image: "/products/kits.JPG", label: "Puxador clássico em cômoda" },
+                  { image: "/products/puxador%20alc%CC%A7a%20192mm%20dourado.WEBP", label: "Puxador alça dourado" },
+                  { image: "/products/puxador%20cristal%201.WEBP", label: "Puxador de cristal" },
+                  { image: "/products/puxador%20clean%20.WEBP", label: "Puxador clean" },
+                  { image: "/products/puxador%20abs.WEBP", label: "Puxador ABS" },
+                  { image: "/products/puxador%20ac%CC%A7o%20escovado.WEBP", label: "Puxador em aço escovado" },
+                  { image: "/products/dobradica%20reta%2026mm.WEBP", label: "Dobradiça reta" },
                 ].map((post) => (
                   <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" key={post.image} aria-label={post.label}
                     style={{ display: "block", position: "relative", aspectRatio: "1 / 1", overflow: "hidden", background: "#edf1f4" }}>
                     <img src={post.image} alt={post.label} loading="lazy"
                       style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-                    <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "end", padding: 12, color: "#fff", fontSize: 10, lineHeight: 1.4, letterSpacing: ".3px", background: "linear-gradient(transparent 48%, rgba(15,25,32,.62))" }}>{post.label}</span>
                   </a>
                 ))}
               </div>
