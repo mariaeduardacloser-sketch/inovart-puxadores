@@ -74,9 +74,29 @@ export default function CatalogSection() {
     if (n.includes("cabideiro") || n.includes("gancho")) return "/products/suporte%20cabideiro%20aberto%20.WEBP";
     if (n.includes("corrediça") || n.includes("corredica")) return "/products/corredic%CC%A7as.WEBP";
     if (n.includes("colonial") || n.includes("flor rústica") || n.includes("flor rustica")) return "/products/colonial.png";
-    if (n.includes("puxador")) return "/products/puxador%20clean%20.WEBP";
     return null;
   };
+  // Mapeamento original do atlas: preserva as fotos de produtos sem correção individual.
+  const imageIndexFor = (name: string): number | null => {
+    const n = name.toLocaleLowerCase("pt-BR");
+    if (n.includes("clean")) return 14;
+    if (n.includes("aço escovado") || n.includes("aco escovado")) return 1;
+    if (n.includes("cristal")) return 10;
+    if (n.includes("abs")) return 21;
+    if (n.includes("alça") || n.includes("alca") || n.includes("192mm")) return 12;
+    if (n.includes("entrada") || n.includes("chave")) return 19;
+    if (n.includes("esfera") || n.includes("fecho")) return 13;
+    if (n.includes("dobradiça") || n.includes("dobradica")) { if (n.includes("curva")) return 15; if (n.includes("branca")) return 11; return 16; }
+    if (n.includes("cabideiro") || n.includes("gancho")) return 17;
+    if (n.includes("corrediça") || n.includes("corredica")) return 26;
+    if (n.includes("sophia")) return 10;
+    if (n.includes("evidence")) return 12;
+    if (n.includes("colonial") || n.includes("flor rústica") || n.includes("flor rustica")) return 0;
+    if (n.includes("flor de lis")) return 19;
+    if (n.includes("puxador")) return 0;
+    return null;
+  };
+  const atlasStyle = (index: number): any => ({ backgroundImage: "url(/products/inovart-atlas.webp)", backgroundRepeat: "no-repeat", backgroundSize: "500% 600%", backgroundPosition: ((index % 5) * 25) + "% " + (Math.floor(index / 5) * 20) + "%" });
   const categoryImageFor = (category: string): string | null => {
     const c = category.toLocaleLowerCase("pt-BR");
     if (c.includes("puxador")) return "/products/puxadores%20.JPG";
@@ -148,7 +168,7 @@ export default function CatalogSection() {
           {filtered.map((item) => (
             <article className="iv-catalog-card" key={item.id}>
               <div className="iv-catalog-image" style={{ aspectRatio: "1 / 1", backgroundColor: "#fff" }}>
-                {imageFor(item.name) ? <img src={imageFor(item.name)!} alt={item.name} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "contain", background: "#fff" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={27} strokeWidth={1.2} /><span>IMAGEM EM BREVE</span></div>}
+                {imageFor(item.name) ? <img src={imageFor(item.name)!} alt={item.name} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "contain", background: "#fff" }} /> : imageIndexFor(item.name) !== null ? <div role="img" aria-label={item.name} style={{ ...atlasStyle(imageIndexFor(item.name)!), width: "100%", height: "100%" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={27} strokeWidth={1.2} /><span>IMAGEM EM BREVE</span></div>}
                 <span className="iv-catalog-category">{item.categories[0]}</span>
               </div>
               <div className="iv-catalog-info">
@@ -176,7 +196,7 @@ export default function CatalogSection() {
             <section className="iv-product-modal" role="dialog" aria-modal="true" aria-label={selectedProduct.name}>
               <button className="iv-product-modal-close" type="button" onClick={() => setSelectedProduct(null)} aria-label="Fechar">×</button>
               <div className="iv-product-modal-photo">
-                {imageFor(selectedProduct.name) ? <img src={imageFor(selectedProduct.name)!} alt={selectedProduct.name} style={{ width: "100%", height: "100%", objectFit: "contain", background: "#fff" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={30}/><span>IMAGEM EM BREVE</span></div>}
+                {imageFor(selectedProduct.name) ? <img src={imageFor(selectedProduct.name)!} alt={selectedProduct.name} style={{ width: "100%", height: "100%", objectFit: "contain", background: "#fff" }} /> : imageIndexFor(selectedProduct.name) !== null ? <div role="img" aria-label={selectedProduct.name} style={{ ...atlasStyle(imageIndexFor(selectedProduct.name)!), width: "100%", height: "100%" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={30}/><span>IMAGEM EM BREVE</span></div>}
               </div>
               <div className="iv-product-modal-content">
                 <span className="iv-kicker">{selectedProduct.categories.join(" · ")}</span>
