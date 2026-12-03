@@ -23,6 +23,8 @@ function DescriptionText({ value }: { value: string }) {
   const normalized = (value || "Consulte nossa equipe para mais informações sobre este produto.")
     .replace(/<br\s*\/?\s*>/gi, "\n")
     .replace(/<\/(p|div|h[1-6]|li)>/gi, "\n\n")
+    .replace(/<(strong|b)[^>]*>/gi, "**")
+    .replace(/<\/(strong|b)>/gi, "**")
     .replace(/<li[^>]*>/gi, "• ")
     .replace(/<[^>]*>/g, "")
     .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
