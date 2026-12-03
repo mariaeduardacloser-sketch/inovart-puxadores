@@ -13,11 +13,22 @@ type Props = {
 export default function CinematicIntro({ src, poster, mobileSrc }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
+  const [selectedSrc, setSelectedSrc] = useState(src);
+
+  useEffect(() => {
+    const chooseVideo = () => {
+      const isMobile = window.matchMedia("(max-width: 650px)").matches;
+      setSelectedSrc(isMobile && mobileSrc ? mobileSrc : src);
+    };
+    chooseVideo();
+    window.addEventListener("resize", chooseVideo);
+    return () => window.removeEventListener("resize", chooseVideo);
+  }, [src, mobileSrc]);
 
   useEffect(() => {
     if (!src) return;
     try {
-      if (window.sessionStorage.getItem("inovart-intro-seen") === "1") return;
+      if (window.sessionStorage.getItem("inovart-intro-seen-v3") === "1") return;
     } catch {
       // Storage may be blocked; the intro still works for this page view.
     }
@@ -30,7 +41,7 @@ export default function CinematicIntro({ src, poster, mobileSrc }: Props) {
   function finish() {
     setVisible(false);
     try {
-      window.sessionStorage.setItem("inovart-intro-seen", "1");
+      window.sessionStorage.setItem("inovart-intro-seen-v3", "1");
     } catch {
       // Ignore storage restrictions.
     }
@@ -44,6 +55,7 @@ export default function CinematicIntro({ src, poster, mobileSrc }: Props) {
       <video
         ref={videoRef}
         className={styles.video}
+        src={selectedSrc || src}
         poster={poster}
         autoPlay
         muted
@@ -51,10 +63,7 @@ export default function CinematicIntro({ src, poster, mobileSrc }: Props) {
         preload="auto"
         onEnded={finish}
         onError={finish}
-      >
-        {mobileSrc ? <source media="(max-width: 650px)" src={mobileSrc} type="video/mp4" /> : null}
-        <source src={src} type="video/mp4" />
-      </video>
+      />
       <div className={styles.shade} aria-hidden="true" />
       <div className={styles.copy}>
         <p className={styles.eyebrow}>INOVART PUXADORES</p>
