@@ -57,7 +57,9 @@ export default function CatalogSection() {
   // Fotos individuais enviadas para public/products.
   const imageFor = (name: string): string | null => {
     const n = name.toLocaleLowerCase("pt-BR");
-    // Restaura as fotos externas que já estavam corretas no catálogo original.
+    // Restaura as fotos individuais do catálogo original, sem mexer nas demais associações.
+    if (n.includes("ponto bolinha")) return "https://dcdn-us.mitiendanube.com/stores/008/567/850/products/164261-03e1f67d0e4c27879d17962220055116-1024-1024.webp";
+    if (n.includes("pé de canto") || n.includes("pe de canto")) return "https://img.markferragens.com.br/imagens/7063/2-pe-fixo-de-canto-cromado-100-mm-de-aco-maxima-k7gtqjxntk.png?w=800&h=800&r=10";
     if (n.includes("ares")) return "https://images.tcdn.com.br/img/img_prod/1365076/puxador_para_moveis_ares_preto_fosco_96_e_128mm_akeo_1727_1_5869216b71d133dbfc0e4c7199fe6ee6.jpg";
     if (n.includes("pistão a gás") || n.includes("pistao a gas") || n.includes("pistão gás") || n.includes("pistao gas")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_d86cf1c816b4e9ac627c0703803934c0.png";
     if (n.includes("clean")) return "/products/puxador%20clean%20.WEBP";
@@ -116,7 +118,7 @@ export default function CatalogSection() {
     <section className="iv-catalog-section" id="catalogo">
         <style jsx global>{`
           .iv-catalog-contact{cursor:pointer}
-          .iv-category-thumb{display:inline-block;width:28px;height:28px;object-fit:contain;vertical-align:middle;margin-right:7px;border-radius:50%;background:#fff;flex:0 0 28px}
+          .iv-category-thumb{display:inline-block;width:44px;height:44px;object-fit:cover;vertical-align:middle;margin-right:8px;border-radius:7px;background:#fff;flex:0 0 44px}
           .iv-catalog-categories button{display:inline-flex;align-items:center;gap:2px}
           .iv-catalog-image>img{background-color:#fff;object-fit:contain}
           .iv-product-modal-photo>img{min-height:440px;background-color:#fff;object-fit:contain}
