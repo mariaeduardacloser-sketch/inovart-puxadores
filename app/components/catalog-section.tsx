@@ -22,6 +22,9 @@ export default function CatalogSection() {
   const [items, setItems] = useState<Product[]>([]);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [query, setQuery] = useState("");
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedVariant, setSelectedVariant] = useState(0);
+  const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     let cancelled = false;
@@ -77,6 +80,28 @@ export default function CatalogSection() {
 
   return (
     <section className="iv-catalog-section" id="catalogo">
+        <style jsx global>{`
+          .iv-catalog-contact{cursor:pointer}
+          .iv-product-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(12,20,26,.72);display:grid;place-items:center;padding:22px;backdrop-filter:blur(8px)}
+          .iv-product-modal{position:relative;width:min(920px,100%);max-height:min(88vh,820px);overflow:auto;background:#fff;display:grid;grid-template-columns:1fr 1fr;color:#18232b;box-shadow:0 24px 90px #0004}
+          .iv-product-modal-close{position:absolute;right:14px;top:10px;z-index:2;width:38px;height:38px;border:0;background:#fff;border-radius:50%;font-size:28px;line-height:1;cursor:pointer}
+          .iv-product-modal-photo{min-height:440px;background:#fff;display:grid;place-items:center}
+          .iv-product-modal-photo img{width:100%;height:100%;max-height:680px;object-fit:contain;padding:9%;box-sizing:border-box}
+          .iv-product-modal-content{padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;justify-content:center;gap:17px}
+          .iv-product-modal-content h3{font:500 clamp(28px,3.5vw,42px)/1.08 Manrope;margin:0;letter-spacing:-1.5px}
+          .iv-product-modal-content p{font-size:13px;line-height:1.8;color:#687780;margin:0}
+          .iv-product-modal-dimensions{font-size:11px;color:#536d7c}
+          .iv-product-modal-variants>strong{font-size:11px;display:block;margin-bottom:10px}
+          .iv-product-modal-variants>div{display:flex;flex-wrap:wrap;gap:8px}
+          .iv-product-modal-variants button{border:1px solid #d9e0e4;background:#fff;padding:9px 12px;font-size:11px;cursor:pointer}
+          .iv-product-modal-variants button.is-selected{border-color:#334f61;background:#edf2f5}
+          .iv-product-modal-buyrow label{font-size:11px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+          .iv-product-modal-buyrow label span{display:flex;align-items:center;gap:14px}
+          .iv-product-modal-buyrow button{border:1px solid #d9e0e4;background:#fff;width:30px;height:30px;font-size:17px;cursor:pointer}
+          .iv-product-modal-price{font-size:22px;font-weight:600}
+          @media(max-width:680px){.iv-product-modal{grid-template-columns:1fr;max-height:90vh}.iv-product-modal-photo{min-height:260px;height:34vh}.iv-product-modal-photo img{max-height:34vh}.iv-product-modal-content{padding:25px}.iv-product-modal-content h3{font-size:29px}}
+        `}</style>
+
       <div className="iv-catalog-inner">
         <div className="iv-section-heading iv-catalog-heading">
           <div>
@@ -115,12 +140,6 @@ export default function CatalogSection() {
                 <div className="iv-catalog-price">
                   {item.salePrice != null ? <><strong>{money(item.salePrice)}</strong>{item.price != null && item.price > item.salePrice ? <del>{money(item.price)}</del> : null}</> : item.price != null ? <strong>{money(item.price)}</strong> : <span>Consulte</span>}
                 </div>
-                {item.variants.length > 0 ? (
-                  <div className="iv-catalog-variants">
-                    <span>Variações disponíveis</span>
-                    <div>{item.variants.map((variant, index) => <span className="iv-catalog-variant" key={index}><b>{variant.options.map((option) => option.value).join(" / ")}</b>{variant.salePrice != null || variant.price != null ? <small>{money(variant.salePrice ?? variant.price)}</small> : null}</span>)}</div>
-                  </div>
-                ) : null}
                 <details className="iv-catalog-description">
                   <summary>Descrição e medidas <ChevronDown size={15} /></summary>
                   <p>{item.description}</p>
@@ -128,13 +147,33 @@ export default function CatalogSection() {
                     <small>Dimensões no cadastro: {[item.dimensions.heightCm, item.dimensions.widthCm, item.dimensions.lengthCm].map((value) => value && value > 0 ? value.toLocaleString("pt-BR") + " cm" : "—").join(" × ")}</small>
                   ) : null}
                 </details>
-                <a className="iv-catalog-contact" href={`https://wa.me/5511963357494?text=${encodeURIComponent("Olá! Tenho interesse no produto: " + item.name)}`} target="_blank" rel="noreferrer">
-                  CONSULTAR PRODUTO <ArrowUpRight size={15} />
-                </a>
+                <button className="iv-catalog-contact" type="button" onClick={() => { setSelectedProduct(item); setSelectedVariant(0); setQuantity(1); }}>
+                  VER DETALHES E OPÇÕES <ArrowUpRight size={15} />
+                </button>
               </div>
             </article>
           ))}
         </div>
+        {selectedProduct ? (
+          <div className="iv-product-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProduct(null); }}>
+            <section className="iv-product-modal" role="dialog" aria-modal="true" aria-label={selectedProduct.name}>
+              <button className="iv-product-modal-close" type="button" onClick={() => setSelectedProduct(null)} aria-label="Fechar">×</button>
+              <div className="iv-product-modal-photo">
+                {imageFor(selectedProduct.name) ? <img src={imageFor(selectedProduct.name)!} alt={selectedProduct.name} /> : <div className="iv-catalog-placeholder"><PackageOpen size={30}/><span>IMAGEM EM BREVE</span></div>}
+              </div>
+              <div className="iv-product-modal-content">
+                <span className="iv-kicker">{selectedProduct.categories.join(" · ")}</span>
+                <h3>{selectedProduct.name}</h3>
+                <p>{selectedProduct.description || "Consulte nossa equipe para mais informações sobre este produto."}</p>
+                {selectedProduct.dimensions && [selectedProduct.dimensions.heightCm, selectedProduct.dimensions.widthCm, selectedProduct.dimensions.lengthCm].some(v => v != null && v > 0) ? <small className="iv-product-modal-dimensions">Medidas: {[selectedProduct.dimensions.heightCm, selectedProduct.dimensions.widthCm, selectedProduct.dimensions.lengthCm].map(v => v && v > 0 ? v.toLocaleString("pt-BR")+" cm" : "—").join(" × ")}</small> : null}
+                {selectedProduct.variants.length > 0 ? <div className="iv-product-modal-variants"><strong>Escolha a variação</strong><div>{selectedProduct.variants.map((variant,index) => <button type="button" key={index} className={selectedVariant===index ? "is-selected" : ""} onClick={() => setSelectedVariant(index)}>{variant.options.map(o=>o.value).join(" / ") || "Opção "+(index+1)}</button>)}</div></div> : null}
+                <div className="iv-product-modal-buyrow"><label>Quantidade <span><button type="button" onClick={()=>setQuantity(q=>Math.max(1,q-1))}>−</button>{quantity}<button type="button" onClick={()=>setQuantity(q=>q+1)}>+</button></span></label></div>
+                <div className="iv-product-modal-price">{money(selectedProduct.variants[selectedVariant]?.salePrice ?? selectedProduct.variants[selectedVariant]?.price ?? selectedProduct.salePrice ?? selectedProduct.price) || "Consulte"}</div>
+                <a className="iv-catalog-contact" href={`https://wa.me/5511963357494?text=${encodeURIComponent("Olá! Tenho interesse em "+selectedProduct.name+(selectedProduct.variants[selectedVariant] ? " — "+selectedProduct.variants[selectedVariant].options.map(o=>o.value).join(" / ") : "")+" — quantidade: "+quantity)}`} target="_blank" rel="noreferrer">CONSULTAR NO WHATSAPP <ArrowUpRight size={15}/></a>
+              </div>
+            </section>
+          </div>
+        ) : null}
         {items.length === 0 ? <p className="iv-catalog-loading">Carregando produtos da Nuvemshop…</p> : null}
       </div>
     </section>
