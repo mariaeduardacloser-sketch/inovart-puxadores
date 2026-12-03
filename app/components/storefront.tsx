@@ -434,7 +434,7 @@ export default function Storefront() {
                 
                 {[
                   { image: "https://www.redefinehardware.com/cdn/shop/files/Redefine_Hardware_Brass_Bar_Cabinet_Pull.jpg?v=1771605295&width=2048", label: "Puxadores em madeira natural" },
-                  { image: "https://knobs.pl/userdata/public/news/images/29.jpg", label: "Cozinha com puxadores pretos" },
+                  { image: "https://momohandles.com.au/cdn/shop/files/KPH400.AORW-5.jpg?v=1758787797&width=1400", label: "Guarda-roupa com puxadores em madeira" },
                   { image: "https://www.nitori-net.jp/ecstatic/image/product/2110500004137/211050000413717.jpg?imdensity=1&imwidth=500&ts=20251202120617875", label: "Detalhe de dobradiça" },
                   { image: "https://www.myknobs.com/images/product/addl/xxl/richelieu-bp7348256900-install-2.webp", label: "Ferragens em armários de madeira" },
                   { image: "https://www.decorhandles.co.za/cdn/shop/files/Modern-slim-cabinet-handle-in-matt-brass-finish-on-modern-timber-server_39a21d58-b385-42d0-81c7-b9d203e49740.png?v=1778838051", label: "Puxadores em acabamento dourado" },
