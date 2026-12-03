@@ -54,26 +54,35 @@ export default function CatalogSection() {
   }), [items, activeCategory, query]);
 
   const money = (value: number | null) => value == null ? "" : value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  // Fotos de produto verificadas em páginas da própria Inovart ou em referências
-  // de fornecedor com modelo/descrição compatíveis. A área visual é padronizada em 1:1.
-  const imageFor = (name: string): string | null => {
-    const normalized = name.toLocaleLowerCase("pt-BR");
-    if (normalized.includes("ponto bolinha")) return "https://dcdn-us.mitiendanube.com/stores/008/567/850/products/164261-03e1f67d0e4c27879d17962220055116-1024-1024.webp";
-    if (normalized.includes("pé de canto") || normalized.includes("pe de canto")) return "https://img.markferragens.com.br/imagens/7063/2-pe-fixo-de-canto-cromado-100-mm-de-aco-maxima-k7gtqjxntk.png?w=800&h=800&r=10";
-    if (normalized.includes("ares")) return "https://images.tcdn.com.br/img/img_prod/1365076/puxador_para_moveis_ares_preto_fosco_96_e_128mm_akeo_1727_1_5869216b71d133dbfc0e4c7199fe6ee6.jpg";
-    if (normalized.includes("dobradiça curva") && normalized.includes("26")) return "https://img.markferragens.com.br/imagens/6825/2-dobradica-al2-alta-c-calco-3mm-cwceu68tceo.png?w=800&h=800&r=10";
-    if (normalized.includes("dobradiça reta") && normalized.includes("26")) return "https://media.adeo.com/mkp/eb71daa105212915c7017644025c6f27/media.jpeg?fit=bounds&format=jpg&height=650&quality=80&width=650";
-    if (normalized.includes("puxador colonial luiz xv")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/0739c28654ff53b19e7b4339907eb686.webp";
-    if (normalized.includes("aço escovado") && normalized.includes("288")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/c5b2cdfcab4d0b7c8821ea0c29ab447d.webp";
-    if (normalized.includes("guarda roupa") && normalized.includes("gaveta")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_21a017f14c1969ed428951d2c21034ff.png";
-    if (normalized.includes("pistão") || normalized.includes("pistao")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_d86cf1c816b4e9ac627c0703803934c0.png";
-    if (normalized.includes("fecho esfera")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_244a60392ec115b21f40c9db84a3b4d0.png";
-    if (normalized.includes("corrediça") || normalized.includes("corredica")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_02207fd4cbc5671143f9a6adb82047af.png";
-    if (normalized.includes("dobradiça reta com pistão")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_0f1efd02c9fa48126eba797d2b71c07d.png";
-    if (normalized.includes("sophia")) return "/products/sophia.png";
-    if (normalized.includes("evidence")) return "/products/bertolini.png";
-    if (normalized.includes("flor colonial") || normalized.includes("flor rústica") || normalized.includes("flor rustica")) return "/products/colonial.png";
-    if (normalized.includes("flor de lis")) return "/products/flor-de-lis.png";
+  // Fotos originais dos arquivos enviados pela Inovart: atlas 5 x 6.
+  const imageIndexFor = (name: string): number | null => {
+    const n = name.toLocaleLowerCase("pt-BR");
+    if (n.includes("clean")) return 14;
+    if (n.includes("aço escovado") || n.includes("aco escovado")) return 1;
+    if (n.includes("cristal")) return 10;
+    if (n.includes("abs")) return 21;
+    if (n.includes("alça") || n.includes("alca") || n.includes("192mm")) return 12;
+    if (n.includes("entrada") || n.includes("chave")) return 19;
+    if (n.includes("esfera") || n.includes("fecho")) return 13;
+    if (n.includes("dobradiça") || n.includes("dobradica")) { if (n.includes("curva")) return 15; if (n.includes("branca")) return 11; return 16; }
+    if (n.includes("cabideiro") || n.includes("gancho")) return 17;
+    if (n.includes("corrediça") || n.includes("corredica")) return 26;
+    if (n.includes("sophia")) return 10;
+    if (n.includes("evidence")) return 12;
+    if (n.includes("colonial") || n.includes("flor rústica") || n.includes("flor rustica")) return 0;
+    if (n.includes("flor de lis")) return 19;
+    if (n.includes("puxador")) return 0;
+    return null;
+  };
+  const atlasStyle = (index: number): any => ({ backgroundImage: "url(/products/inovart-atlas.webp)", backgroundRepeat: "no-repeat", backgroundSize: "500% 600%", backgroundPosition: ((index % 5) * 25) + "% " + (Math.floor(index / 5) * 20) + "%" });
+  const categoryImageIndex = (category: string): number | null => {
+    const c = category.toLocaleLowerCase("pt-BR");
+    if (c.includes("puxador")) return 22;
+    if (c.includes("kit")) return 23;
+    if (c.includes("ferragem")) return 24;
+    if (c.includes("gancho")) return 25;
+    if (c.includes("corrediça") || c.includes("corredica")) return 26;
+    if (c.includes("dobradiça") || c.includes("dobradica")) return 27;
     return null;
   };
 
@@ -82,6 +91,11 @@ export default function CatalogSection() {
     <section className="iv-catalog-section" id="catalogo">
         <style jsx global>{`
           .iv-catalog-contact{cursor:pointer}
+          .iv-category-thumb{display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:7px;border-radius:50%;background-color:#fff;background-size:500% 600%;flex:0 0 28px}
+          .iv-catalog-categories button{display:inline-flex;align-items:center;gap:2px}
+          .iv-catalog-image>div[role=img]{background-color:#fff}
+          .iv-product-modal-photo>div[role=img]{min-height:440px;background-color:#fff}
+          @media(max-width:680px){.iv-product-modal-photo>div[role=img]{min-height:260px}}
           .iv-product-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(12,20,26,.72);display:grid;place-items:center;padding:22px;backdrop-filter:blur(8px)}
           .iv-product-modal{position:relative;width:min(920px,100%);max-height:min(88vh,820px);overflow:auto;background:#fff;display:grid;grid-template-columns:1fr 1fr;color:#18232b;box-shadow:0 24px 90px #0004}
           .iv-product-modal-close{position:absolute;right:14px;top:10px;z-index:2;width:38px;height:38px;border:0;background:#fff;border-radius:50%;font-size:28px;line-height:1;cursor:pointer}
@@ -119,6 +133,7 @@ export default function CatalogSection() {
           <div className="iv-catalog-categories" role="group" aria-label="Filtrar por categoria">
             {categories.map((category) => (
               <button key={category} type="button" className={activeCategory === category ? "is-active" : ""} onClick={() => setActiveCategory(category)}>
+                {categoryImageIndex(category) !== null ? <span className="iv-category-thumb" style={atlasStyle(categoryImageIndex(category)!)} /> : null}
                 {category}
                 {category === "Todos" ? <span>{items.length}</span> : <span>{items.filter((item) => item.categories.includes(category)).length}</span>}
               </button>
@@ -131,7 +146,7 @@ export default function CatalogSection() {
           {filtered.map((item) => (
             <article className="iv-catalog-card" key={item.id}>
               <div className="iv-catalog-image" style={{ aspectRatio: "1 / 1", backgroundColor: "#fff" }}>
-                {imageFor(item.name) ? <img src={imageFor(item.name)!} alt={item.name} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "contain", backgroundColor: "#fff", padding: "7%", boxSizing: "border-box" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={27} strokeWidth={1.2} /><span>IMAGEM EM BREVE</span></div>}
+                {imageIndexFor(item.name) !== null ? <div role="img" aria-label={item.name} style={{ ...atlasStyle(imageIndexFor(item.name)!), width: "100%", height: "100%" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={27} strokeWidth={1.2} /><span>IMAGEM EM BREVE</span></div>}
                 <span className="iv-catalog-category">{item.categories[0]}</span>
               </div>
               <div className="iv-catalog-info">
@@ -159,7 +174,7 @@ export default function CatalogSection() {
             <section className="iv-product-modal" role="dialog" aria-modal="true" aria-label={selectedProduct.name}>
               <button className="iv-product-modal-close" type="button" onClick={() => setSelectedProduct(null)} aria-label="Fechar">×</button>
               <div className="iv-product-modal-photo">
-                {imageFor(selectedProduct.name) ? <img src={imageFor(selectedProduct.name)!} alt={selectedProduct.name} /> : <div className="iv-catalog-placeholder"><PackageOpen size={30}/><span>IMAGEM EM BREVE</span></div>}
+                {imageIndexFor(selectedProduct.name) !== null ? <div role="img" aria-label={selectedProduct.name} style={{ ...atlasStyle(imageIndexFor(selectedProduct.name)!), width: "100%", height: "100%" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={30}/><span>IMAGEM EM BREVE</span></div>}
               </div>
               <div className="iv-product-modal-content">
                 <span className="iv-kicker">{selectedProduct.categories.join(" · ")}</span>
