@@ -62,6 +62,11 @@ export default function CatalogSection() {
     if (normalized.includes("dobradiça reta") && normalized.includes("26")) return "https://media.adeo.com/mkp/eb71daa105212915c7017644025c6f27/media.jpeg?fit=bounds&format=jpg&height=650&quality=80&width=650";
     if (normalized.includes("puxador colonial luiz xv")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/0739c28654ff53b19e7b4339907eb686.webp";
     if (normalized.includes("aço escovado") && normalized.includes("288")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/c5b2cdfcab4d0b7c8821ea0c29ab447d.webp";
+    if (normalized.includes("guarda roupa") && normalized.includes("gaveta")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_21a017f14c1969ed428951d2c21034ff.png";
+    if (normalized.includes("pistão") || normalized.includes("pistao")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_d86cf1c816b4e9ac627c0703803934c0.png";
+    if (normalized.includes("fecho esfera")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_244a60392ec115b21f40c9db84a3b4d0.png";
+    if (normalized.includes("corrediça") || normalized.includes("corredica")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_02207fd4cbc5671143f9a6adb82047af.png";
+    if (normalized.includes("dobradiça reta com pistão")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_0f1efd02c9fa48126eba797d2b71c07d.png";
     if (normalized.includes("sophia")) return "/products/sophia.png";
     if (normalized.includes("evidence")) return "/products/bertolini.png";
     if (normalized.includes("flor colonial") || normalized.includes("flor rústica") || normalized.includes("flor rustica")) return "/products/colonial.png";
