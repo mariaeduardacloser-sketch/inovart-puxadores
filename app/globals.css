@@ -176,3 +176,28 @@ main:has(.cinematic-intro) > :not(.cinematic-intro){visibility:hidden}
  .intro-immersive-top{top:20px}
  .intro-immersive-bottom{bottom:18px}
 }
+
+
+/* Product detail: readable description hierarchy and image zoom/lightbox. */
+.iv-product-description{display:flex;flex-direction:column;gap:16px;margin:18px 0 22px;color:#68747e;font-size:13px;line-height:1.9;white-space:normal}
+.iv-product-description p{margin:0}
+.iv-product-description strong{color:#273744;font-weight:700}
+.iv-product-image-zoom{position:relative;display:block;width:100%;height:100%;min-height:280px;padding:0;background:#fff;cursor:zoom-in;overflow:hidden}
+.iv-product-image-zoom img{transition:transform .35s ease}
+.iv-product-image-zoom:hover img{transform:scale(1.045)}
+.iv-product-image-zoom>span{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:7px;padding:9px 12px;background:rgba(255,255,255,.94);color:#344958;font-size:9px;letter-spacing:1.1px;font-weight:700}
+.iv-image-lightbox{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:5vw;background:rgba(12,18,24,.88);backdrop-filter:blur(8px)}
+.iv-image-lightbox>img{display:block;max-width:min(90vw,1100px);max-height:88vh;width:auto;height:auto;object-fit:contain;background:#fff;box-shadow:0 20px 80px #0006}
+.iv-image-lightbox>button{position:absolute;top:22px;right:24px;width:46px;height:46px;display:grid;place-items:center;border:1px solid #ffffff80;border-radius:50%;color:#fff;background:#1118}
+.iv-instagram-preview{max-width:900px;margin:0 auto}
+.iv-instagram-preview>div:nth-child(2){gap:14px!important}
+.iv-instagram-preview>div:nth-child(2) a{min-height:160px}
+.iv-instagram-preview>div:nth-child(2) img{transition:transform .45s ease}
+.iv-instagram-preview>div:nth-child(2) a:hover img{transform:scale(1.045)}
+@media(max-width:700px){
+ .iv-product-image-zoom{min-height:220px}
+ .iv-image-lightbox{padding:16px}
+ .iv-image-lightbox>img{max-width:96vw;max-height:82vh}
+ .iv-instagram-preview>div:nth-child(2){gap:8px!important}
+ .iv-instagram-preview>div:nth-child(2) a{min-height:0}
+}
