@@ -51,6 +51,18 @@ export default function CatalogSection() {
   }), [items, activeCategory, query]);
 
   const money = (value: number | null) => value == null ? "" : value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  // Imagens originais/arquivos já existentes no projeto. Novas URLs entram aqui
+  // somente depois de serem confirmadas para o produto correspondente.
+  const imageFor = (name: string): string | null => {
+    const normalized = name.toLocaleLowerCase("pt-BR");
+    if (normalized.includes("ponto bolinha")) return "https://dcdn-us.mitiendanube.com/stores/008/567/850/products/164261-03e1f67d0e4c27879d17962220055116-1024-1024.webp";
+    if (normalized.includes("sophia")) return "/products/sophia.png";
+    if (normalized.includes("evidence")) return "/products/bertolini.png";
+    if (normalized.includes("flor colonial") || normalized.includes("flor rústica") || normalized.includes("flor rustica")) return "/products/colonial.png";
+    if (normalized.includes("flor de lis")) return "/products/flor-de-lis.png";
+    return null;
+  };
+
 
   return (
     <section className="iv-catalog-section" id="catalogo">
@@ -83,7 +95,7 @@ export default function CatalogSection() {
           {filtered.map((item) => (
             <article className="iv-catalog-card" key={item.id}>
               <div className="iv-catalog-image">
-                <div className="iv-catalog-placeholder"><PackageOpen size={27} strokeWidth={1.2} /><span>IMAGEM EM BREVE</span></div>
+                {imageFor(item.name) ? <img src={imageFor(item.name)!} alt={item.name} loading="lazy" /> : <div className="iv-catalog-placeholder"><PackageOpen size={27} strokeWidth={1.2} /><span>IMAGEM EM BREVE</span></div>}
                 <span className="iv-catalog-category">{item.categories[0]}</span>
               </div>
               <div className="iv-catalog-info">
