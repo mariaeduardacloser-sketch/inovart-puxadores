@@ -58,6 +58,7 @@ export default function CatalogSection() {
   const imageFor = (name: string): string | null => {
     const n = name.toLocaleLowerCase("pt-BR");
     // Restaura as fotos individuais do catálogo original, sem mexer nas demais associações.
+    if (n.includes("sinai") || n.includes("sinnai")) return "https://images.tcdn.com.br/img/img_prod/842372/180_puxador_para_movel_ponto_sinnai_il808_dourado_fosco_escovado_30mm_2239_1_d06dc895cdfc3cf32c51f77f40833995.jpg";
     if (n.includes("ponto bolinha")) return "https://dcdn-us.mitiendanube.com/stores/008/567/850/products/164261-03e1f67d0e4c27879d17962220055116-1024-1024.webp";
     if (n.includes("pé de canto") || n.includes("pe de canto")) return "https://img.markferragens.com.br/imagens/7063/2-pe-fixo-de-canto-cromado-100-mm-de-aco-maxima-k7gtqjxntk.png?w=800&h=800&r=10";
     if (n.includes("ares")) return "https://images.tcdn.com.br/img/img_prod/1365076/puxador_para_moveis_ares_preto_fosco_96_e_128mm_akeo_1727_1_5869216b71d133dbfc0e4c7199fe6ee6.jpg";
@@ -78,6 +79,7 @@ export default function CatalogSection() {
     if (n.includes("flor de lis")) return "/products/flordelis.png";
     if (n.includes("cabideiro") || n.includes("gancho")) return "/products/suporte%20cabideiro%20aberto%20.WEBP";
     if (n.includes("corrediça") || n.includes("corredica")) return "/products/corredic%CC%A7as.WEBP";
+    if (n.includes("colonial luiz xv")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/0739c28654ff53b19e7b4339907eb686.webp";
     if (n.includes("colonial") || n.includes("flor rústica") || n.includes("flor rustica")) return "/products/colonial.png";
     return null;
   };
