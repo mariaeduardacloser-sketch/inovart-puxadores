@@ -57,6 +57,9 @@ export default function CatalogSection() {
   // Fotos individuais enviadas para public/products.
   const imageFor = (name: string): string | null => {
     const n = name.toLocaleLowerCase("pt-BR");
+    // Restaura as fotos externas que já estavam corretas no catálogo original.
+    if (n.includes("ares")) return "https://images.tcdn.com.br/img/img_prod/1365076/puxador_para_moveis_ares_preto_fosco_96_e_128mm_akeo_1727_1_5869216b71d133dbfc0e4c7199fe6ee6.jpg";
+    if (n.includes("pistão a gás") || n.includes("pistao a gas") || n.includes("pistão gás") || n.includes("pistao gas")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_d86cf1c816b4e9ac627c0703803934c0.png";
     if (n.includes("clean")) return "/products/puxador%20clean%20.WEBP";
     if (n.includes("aço escovado") || n.includes("aco escovado")) return "/products/puxador%20ac%CC%A7o%20escovado.WEBP";
     if (n.includes("cristal")) return "/products/puxador%20cristal%201.WEBP";
