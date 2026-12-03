@@ -6,13 +6,12 @@ import styles from "./cinematic-intro.module.css";
 
 type Props = {
   src?: string;
-  poster?: string;
   mobileSrc?: string;
 };
 
-export default function CinematicIntro({ src, poster, mobileSrc }: Props) {
+export default function CinematicIntro({ src, mobileSrc }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [selectedSrc, setSelectedSrc] = useState(src);
 
   useEffect(() => {
@@ -26,9 +25,15 @@ export default function CinematicIntro({ src, poster, mobileSrc }: Props) {
   }, [src, mobileSrc]);
 
   useEffect(() => {
-    if (!src) return;
+    if (!src) {
+      setVisible(false);
+      return;
+    }
     try {
-      if (window.sessionStorage.getItem("inovart-intro-seen-v3") === "1") return;
+      if (window.sessionStorage.getItem("inovart-intro-seen-v3") === "1") {
+        setVisible(false);
+        return;
+      }
     } catch {
       // Storage may be blocked; the intro still works for this page view.
     }
@@ -37,6 +42,16 @@ export default function CinematicIntro({ src, poster, mobileSrc }: Props) {
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src]);
+
+  useEffect(() => {
+    if (!visible || !selectedSrc || !videoRef.current) return;
+    const video = videoRef.current;
+    video.load();
+    const playback = video.play();
+    if (playback) playback.catch(() => {
+      // Keep the cinematic screen; native controls still allow the visitor to continue.
+    });
+  }, [visible, selectedSrc]);
 
   function finish() {
     setVisible(false);
@@ -51,12 +66,10 @@ export default function CinematicIntro({ src, poster, mobileSrc }: Props) {
 
   return (
     <div className={styles.overlay} role="dialog" aria-label="Abertura Inovart">
-      {poster ? <div className={styles.backdrop} style={{ backgroundImage: `url("${poster}")` }} aria-hidden="true" /> : null}
       <video
         ref={videoRef}
         className={styles.video}
         src={selectedSrc || src}
-        poster={poster}
         autoPlay
         muted
         playsInline
