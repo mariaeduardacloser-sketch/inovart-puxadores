@@ -430,20 +430,21 @@ export default function Storefront() {
                 <span style={{ fontSize: 10, letterSpacing: "1.8px", color: "#71808c" }}>PRÉVIA DO FEED</span>
                 <span style={{ fontSize: 11, color: "#71808c" }}>@inovartpuxadores</span>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12 }}>
+                
                 {[
-                  { image: "/products/sophia.png", label: "Design nos detalhes" },
-                  { image: "/products/colonial.png", label: "Clássicos que encantam" },
-                  { image: "/products/bertolini.png", label: "Acabamento e estilo" },
-                  { image: "/products/flor-de-lis.png", label: "Detalhes com personalidade" },
-                  { image: "/products/puxadores%20.JPG", label: "Inspiração para ambientes" },
-                  { image: "/products/ferragens.WEBP", label: "Soluções para seus projetos" },
+                  { image: "https://www.redefinehardware.com/cdn/shop/files/Redefine_Hardware_Brass_Bar_Cabinet_Pull.jpg?v=1771605295&width=2048", label: "Puxadores em madeira natural" },
+                  { image: "https://knobs.pl/userdata/public/news/images/29.jpg", label: "Cozinha com puxadores pretos" },
+                  { image: "https://www.nitori-net.jp/ecstatic/image/product/2110500004137/211050000413717.jpg?imdensity=1&imwidth=500&ts=20251202120617875", label: "Detalhe de dobradiça" },
+                  { image: "https://www.myknobs.com/images/product/addl/xxl/richelieu-bp7348256900-install-2.webp", label: "Ferragens em armários de madeira" },
+                  { image: "https://www.decorhandles.co.za/cdn/shop/files/Modern-slim-cabinet-handle-in-matt-brass-finish-on-modern-timber-server_39a21d58-b385-42d0-81c7-b9d203e49740.png?v=1778838051", label: "Puxadores em acabamento dourado" },
+                  { image: "https://static.wixstatic.com/media/e4c753_a16ad7684c9b418db8a0901d903f6e86~mv2.png/v1/fill/w_980%2Ch_982%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/e4c753_a16ad7684c9b418db8a0901d903f6e86~mv2.png", label: "Puxador clássico em cômoda" },
                 ].map((post) => (
                   <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" key={post.image} aria-label={post.label}
                     style={{ display: "block", position: "relative", aspectRatio: "1 / 1", overflow: "hidden", background: "#edf1f4" }}>
                     <img src={post.image} alt={post.label} loading="lazy"
                       style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-                    <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "end", padding: 9, color: "#fff", fontSize: 9, lineHeight: 1.35, letterSpacing: ".3px", background: "linear-gradient(transparent 48%, rgba(15,25,32,.62))" }}>{post.label}</span>
+                    <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "end", padding: 12, color: "#fff", fontSize: 10, lineHeight: 1.4, letterSpacing: ".3px", background: "linear-gradient(transparent 48%, rgba(15,25,32,.62))" }}>{post.label}</span>
                   </a>
                 ))}
               </div>
