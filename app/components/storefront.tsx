@@ -433,12 +433,12 @@ export default function Storefront() {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12 }}>
                 
                 {[
-                  { image: "/products/puxador%20alc%CC%A7a%20192mm%20dourado.WEBP", label: "Puxador alça dourado" },
                   { image: "/products/puxador%20cristal%201.WEBP", label: "Puxador de cristal" },
+                  { image: "https://momohandles.com.au/cdn/shop/files/MBH160.BSB-lifestyle-1.png?v=1762487087&width=1400", label: "Cozinha com puxadores em destaque" },
+                  { image: "/products/puxador%20alc%CC%A7a%20192mm%20dourado.WEBP", label: "Puxador alça dourado" },
+                  { image: "https://www.decorhandles.co.za/cdn/shop/files/Modern-slim-cabinet-handle-in-matt-brass-finish-on-modern-timber-server_39a21d58-b385-42d0-81c7-b9d203e49740.png?v=1778838051", label: "Móvel em madeira com puxadores" },
                   { image: "/products/puxador%20clean%20.WEBP", label: "Puxador clean" },
-                  { image: "/products/puxador%20abs.WEBP", label: "Puxador ABS" },
-                  { image: "/products/puxador%20ac%CC%A7o%20escovado.WEBP", label: "Puxador em aço escovado" },
-                  { image: "/products/dobradica%20reta%2026mm.WEBP", label: "Dobradiça reta" },
+                  { image: "https://images.squarespace-cdn.com/content/v1/5e174cb834596b756f0f6022/1663162144072-82V5EZ2HWRUP2FLBPTWT/C0280_0043.jpg", label: "Detalhe de armário com puxadores" },
                 ].map((post) => (
                   <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" key={post.image} aria-label={post.label}
                     style={{ display: "block", position: "relative", aspectRatio: "1 / 1", overflow: "hidden", background: "#edf1f4" }}>
