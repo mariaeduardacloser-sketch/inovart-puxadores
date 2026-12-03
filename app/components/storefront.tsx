@@ -73,12 +73,12 @@ type Product = (typeof products)[number];
 type CartLine = { id: string; quantity: number };
 
 const categories = [
-  { number: "01", title: "Puxadores", copy: "Detalhes que transformam o móvel.", image: "pull" },
-  { number: "02", title: "Dobradiças", copy: "Movimento preciso em cada abertura.", image: "hinge" },
-  { number: "03", title: "Ferragens", copy: "Soluções funcionais para seus projetos.", image: "hardware" },
-  { number: "04", title: "Ganchos", copy: "Praticidade e organização nos detalhes.", image: "accessory" },
-  { number: "05", title: "Corrediças", copy: "Deslizamento suave para gavetas.", image: "hardware" },
-  { number: "06", title: "Kits", copy: "Conjuntos prontos para seus projetos.", image: "pull" },
+  { number: "01", title: "Puxadores", copy: "Detalhes que transformam o móvel.", image: "pull", imagePath: "/products/puxadores%20.JPG" },
+  { number: "02", title: "Dobradiças", copy: "Movimento preciso em cada abertura.", image: "hinge", imagePath: "/products/dobradic%CC%A7as.AVIF" },
+  { number: "03", title: "Ferragens", copy: "Soluções funcionais para seus projetos.", image: "hardware", imagePath: "/products/ferragens.WEBP" },
+  { number: "04", title: "Ganchos", copy: "Praticidade e organização nos detalhes.", image: "accessory", imagePath: "/products/ganchos.WEBP" },
+  { number: "05", title: "Corrediças", copy: "Deslizamento suave para gavetas.", image: "hardware", imagePath: "/products/corredic%CC%A7as.WEBP" },
+  { number: "06", title: "Kits", copy: "Conjuntos prontos para seus projetos.", image: "pull", imagePath: "/products/kits.JPG" },
 ];
 
 type Assets = Record<string, string>;
@@ -396,9 +396,8 @@ export default function Storefront() {
         <div className="iv-category-grid">
           {categories.map((category) => (
             <a className="iv-category-card" href="#catalogo" key={category.number}>
-              <div className={`iv-category-art iv-category-art-${category.image}`}>
-                <span />
-                <i />
+              <div className={`iv-category-art iv-category-art-${category.image}`} style={{ position: "relative", overflow: "hidden", background: "#f4f4f2" }}>
+                <img src={category.imagePath} alt={category.title} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
               <div className="iv-category-card-foot">
                 <span className="iv-category-number">{category.number}</span>
