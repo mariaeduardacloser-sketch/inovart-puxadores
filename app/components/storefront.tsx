@@ -23,7 +23,7 @@ const Product3DViewer = dynamic(() => import("./product-3d-viewer"), {
 });
 
 
-const INSTAGRAM_URL = "https://www.instagram.com/inovartepuxadores/";
+const INSTAGRAM_URL = "https://www.instagram.com/inovartpuxadores/";
 const WHATSAPP_URL = "https://wa.me/5511963357494?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Inovart%20e%20quero%20mais%20informa%C3%A7%C3%B5es.";
 
 const products = [
@@ -288,7 +288,7 @@ export default function Storefront() {
         <span>DESIGN · FUNCIONALIDADE · PERSONALIDADE</span>
         <span>INOVART PUXADORES</span>
         <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-          <Instagram size={13} /> @inovartepuxadores
+          <Instagram size={13} /> @inovartpuxadores
         </a>
       </div>
 
@@ -425,12 +425,32 @@ export default function Storefront() {
               <span className="iv-instagram-post-overlay"><Instagram size={18} /> VER PUBLICAÇÃO</span>
             </a>
           )) : (
-            <a className="iv-instagram-empty" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-              <Instagram size={30} />
-              <strong>Inspiração direto do Instagram</strong>
-              <span>As publicações mais recentes aparecerão aqui quando a conta profissional estiver conectada.</span>
-              <b>@inovartepuxadores <ArrowUpRight size={15} /></b>
-            </a>
+            <div className="iv-instagram-preview" style={{ width: "100%" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                <span style={{ fontSize: 10, letterSpacing: "1.8px", color: "#71808c" }}>PRÉVIA DO FEED</span>
+                <span style={{ fontSize: 11, color: "#71808c" }}>@inovartpuxadores</span>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
+                {[
+                  { image: "/products/sophia.png", label: "Design nos detalhes" },
+                  { image: "/products/colonial.png", label: "Clássicos que encantam" },
+                  { image: "/products/bertolini.png", label: "Acabamento e estilo" },
+                  { image: "/products/flor-de-lis.png", label: "Detalhes com personalidade" },
+                  { image: "/products/puxadores%20.JPG", label: "Inspiração para ambientes" },
+                  { image: "/products/ferragens.WEBP", label: "Soluções para seus projetos" },
+                ].map((post) => (
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" key={post.image} aria-label={post.label}
+                    style={{ display: "block", position: "relative", aspectRatio: "1 / 1", overflow: "hidden", background: "#edf1f4" }}>
+                    <img src={post.image} alt={post.label} loading="lazy"
+                      style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                    <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "end", padding: 9, color: "#fff", fontSize: 9, lineHeight: 1.35, letterSpacing: ".3px", background: "linear-gradient(transparent 48%, rgba(15,25,32,.62))" }}>{post.label}</span>
+                  </a>
+                ))}
+              </div>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 15, fontSize: 10, letterSpacing: "1.2px", fontWeight: 700 }}>
+                VER PERFIL NO INSTAGRAM <ArrowUpRight size={14} />
+              </a>
+            </div>
           )}
         </div>
       </section>
@@ -452,7 +472,7 @@ export default function Storefront() {
             <a href="#iv-3d">Explore em 3D</a>
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a>
           </div>
-          <div className="iv-footer-socials"><a className="iv-footer-social" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> @inovartepuxadores</a><a className="iv-footer-social" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a></div>
+          <div className="iv-footer-socials"><a className="iv-footer-social" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> @inovartpuxadores</a><a className="iv-footer-social" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a></div>
         </div>
         <div className="iv-footer-bottom">
           <span>© {new Date().getFullYear()} INOVART PUXADORES. TODOS OS DIREITOS RESERVADOS.</span>
