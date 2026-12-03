@@ -79,7 +79,7 @@ export default function CatalogSection() {
     const compactName = n.replace(/[^a-z0-9]/g, "");
     // Restaura as fotos individuais do catálogo original, sem mexer nas demais associações.
     if (n.includes("sinai") || n.includes("sinnai")) return "https://images.tcdn.com.br/img/img_prod/842372/puxador_para_movel_ponto_sinnai_il808_dourado_fosco_italy_line_13034_3_45a392e9f0ef505cfc7e553e58a2397f.jpg";
-    if (compactName.includes("il03") || (compactName.includes("puxadorparamovelalca") && compactName.includes("italyline") && compactName.includes("polido"))) return "https://images.tcdn.com.br/img/img_prod/842372/puxador_para_movel_alca_il03_polido_italy_line_11878_1_40a63dcd879cf47d049e4e7e0d3a43f7.jpg";
+    if ((n.includes("puxador") && n.includes("polido")) || compactName.includes("il03")) return "https://images.tcdn.com.br/img/img_prod/842372/puxador_para_movel_alca_il03_polido_italy_line_11878_1_40a63dcd879cf47d049e4e7e0d3a43f7.jpg";
     if (n.includes("ponto bolinha")) return "https://dcdn-us.mitiendanube.com/stores/008/567/850/products/164261-03e1f67d0e4c27879d17962220055116-1024-1024.webp";
     if (n.includes("pé de canto") || n.includes("pe de canto")) return "https://img.markferragens.com.br/imagens/7063/2-pe-fixo-de-canto-cromado-100-mm-de-aco-maxima-k7gtqjxntk.png?w=800&h=800&r=10";
     if (n.includes("ares")) return "https://images.tcdn.com.br/img/img_prod/1365076/puxador_para_moveis_ares_preto_fosco_96_e_128mm_akeo_1727_1_5869216b71d133dbfc0e4c7199fe6ee6.jpg";
