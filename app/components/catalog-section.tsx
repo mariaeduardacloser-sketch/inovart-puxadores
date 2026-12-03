@@ -78,6 +78,8 @@ export default function CatalogSection() {
     const n = name.toLocaleLowerCase("pt-BR");
     const compactName = n.replace(/[^a-z0-9]/g, "");
     // Restaura as fotos individuais do catálogo original, sem mexer nas demais associações.
+    // Foto oficial do puxador inox escovado 256 mm (guarda-roupa e gaveta).
+    if (n.includes("guarda roupa") && n.includes("gaveta")) return "https://s3-sa-east-1.amazonaws.com/rocky-5f8283796b9a59efcb2f4177a8217126/small_21a017f14c1969ed428951d2c21034ff.png";
     if (n.includes("sinai") || n.includes("sinnai")) return "https://images.tcdn.com.br/img/img_prod/842372/puxador_para_movel_ponto_sinnai_il808_dourado_fosco_italy_line_13034_3_45a392e9f0ef505cfc7e553e58a2397f.jpg";
     if (compactName.includes("il03") || ((n.includes("alça") || n.includes("alca")) && (n.includes("polido") || n.includes("italy line"))) || (n.includes("puxador") && n.includes("polido")) || (n.includes("italy line") && n.includes("polido"))) return "https://images.tcdn.com.br/img/img_prod/842372/puxador_para_movel_alca_il03_polido_italy_line_11878_1_40a63dcd879cf47d049e4e7e0d3a43f7.jpg";
     if (n.includes("ponto bolinha")) return "https://dcdn-us.mitiendanube.com/stores/008/567/850/products/164261-03e1f67d0e4c27879d17962220055116-1024-1024.webp";
