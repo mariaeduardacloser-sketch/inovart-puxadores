@@ -204,8 +204,8 @@ main:has(.cinematic-intro) > :not(.cinematic-intro){visibility:hidden}
 
 
 /* Feed de inspiração com imagens maiores e melhor aproveitamento da seção */
-.iv-instagram-section{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;column-gap:clamp(28px,4vw,64px)}
-.iv-instagram-feed{width:100%;min-width:0}
+.iv-instagram-section{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:start;column-gap:clamp(24px,3vw,48px)}
+.iv-instagram-feed{width:100%;min-width:0;max-width:none}
 .iv-instagram-preview{width:100%;max-width:none;margin:0}
 .iv-instagram-preview>div:nth-child(2){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px!important}
 .iv-instagram-preview>div:nth-child(2) a{width:100%;min-width:0;min-height:0;aspect-ratio:1/1}
