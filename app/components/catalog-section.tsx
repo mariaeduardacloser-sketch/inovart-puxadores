@@ -66,7 +66,7 @@ export default function CatalogSection() {
     if (n.includes("esfera") || n.includes("fecho")) return "/products/esfera%20vai%20e%20vem%20.WEBP";
     if (n.includes("dobradiça") || n.includes("dobradica")) {
       if (n.includes("curva")) return "/products/dobradic%CC%A7a%20super%20curva%2036mm.WEBP";
-      if (n.includes("branca")) return "/products/dobradic%CC%A7a%CC%A7a%20branca%20reta%20baixa%20.WEBP";
+      if (n.includes("branca")) return "/products/dobradic%CC%A7a%20branca%20reta%20baixa%20.WEBP";
       return "/products/dobradica%20reta%2026mm.WEBP";
     }
     if (n.includes("cabideiro") || n.includes("gancho") || n.includes("flor de lis")) return "/products/suporte%20cabideiro%20aberto%20.WEBP";
