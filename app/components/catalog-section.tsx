@@ -21,14 +21,14 @@ const catalogGzipBase64 = "H4sIAOAvEGsC/+1dS28b2ZX+K7e1sgMWzYcoS2oMBjRFdTSxLEWUP
 
 function DescriptionText({ value }: { value: string }) {
   const normalized = (value || "Consulte nossa equipe para mais informações sobre este produto.")
-    .replace(/<br\\s*\\/?\\s*>/gi, "\\n")
-    .replace(/<\\/(p|div|h[1-6]|li)>/gi, "\\n\\n")
+    .replace(/<br\s*\/?\s*>/gi, "\n")
+    .replace(/<\/(p|div|h[1-6]|li)>/gi, "\n\n")
     .replace(/<li[^>]*>/gi, "• ")
     .replace(/<[^>]*>/g, "")
     .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-  const paragraphs = normalized.split(/\\n\\s*\\n/).map((p) => p.trim()).filter(Boolean);
+  const paragraphs = normalized.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   return <div className="iv-product-description">{paragraphs.map((paragraph, index) => (
-    <p key={index}>{paragraph.split(/(\\*\\*[^*]+\\*\\*)/g).map((part, i) =>
+    <p key={index}>{paragraph.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
       part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part
     )}</p>
   ))}</div>;
