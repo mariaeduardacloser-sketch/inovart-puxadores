@@ -420,7 +420,7 @@ export default function Storefront() {
           </a>
         </div>
         <div className="iv-instagram-feed">
-          {instagramPosts.length ? instagramPosts.slice(0,6).map((post) => (
+          {instagramPosts.some((post) => post.media_url || post.thumbnail_url) ? instagramPosts.filter((post) => post.media_url || post.thumbnail_url).slice(0,6).map((post) => (
             <a className="iv-instagram-post" href={post.permalink} key={post.id} target="_blank" rel="noreferrer">
               {post.media_url || post.thumbnail_url ? <img src={post.media_type === "VIDEO" ? post.thumbnail_url : post.media_url} alt={post.caption?.slice(0,100) || "Publicação da Inovart no Instagram"} loading="lazy" /> : <span>INOVART</span>}
               <span className="iv-instagram-post-overlay"><Instagram size={18} /> VER PUBLICAÇÃO</span>
@@ -434,12 +434,12 @@ export default function Storefront() {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12 }}>
                 
                 {[
-                  { image: "https://www.redefinehardware.com/cdn/shop/files/Redefine_Hardware_Brass_Bar_Cabinet_Pull.jpg?v=1771605295&width=2048", label: "Puxadores em madeira natural" },
-                  { image: "https://momohandles.com.au/cdn/shop/files/KPH400.AORW-5.jpg?v=1758787797&width=1400", label: "Guarda-roupa com puxadores em madeira" },
-                  { image: "https://www.nitori-net.jp/ecstatic/image/product/2110500004137/211050000413717.jpg?imdensity=1&imwidth=500&ts=20251202120617875", label: "Detalhe de dobradiça" },
-                  { image: "https://www.myknobs.com/images/product/addl/xxl/richelieu-bp7348256900-install-2.webp", label: "Ferragens em armários de madeira" },
-                  { image: "https://www.decorhandles.co.za/cdn/shop/files/Modern-slim-cabinet-handle-in-matt-brass-finish-on-modern-timber-server_39a21d58-b385-42d0-81c7-b9d203e49740.png?v=1778838051", label: "Puxadores em acabamento dourado" },
-                  { image: "https://static.wixstatic.com/media/e4c753_a16ad7684c9b418db8a0901d903f6e86~mv2.png/v1/fill/w_980%2Ch_982%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/e4c753_a16ad7684c9b418db8a0901d903f6e86~mv2.png", label: "Puxador clássico em cômoda" },
+                  { image: "/products/puxadores%20.JPG", label: "Puxadores em madeira natural" },
+                  { image: "/products/dobradic%CC%A7as.AVIF", label: "Guarda-roupa com puxadores em madeira" },
+                  { image: "/products/ferragens.WEBP", label: "Detalhe de dobradiça" },
+                  { image: "/products/ganchos.WEBP", label: "Ferragens em armários de madeira" },
+                  { image: "/products/corredic%CC%A7as.WEBP", label: "Puxadores em acabamento dourado" },
+                  { image: "/products/kits.JPG", label: "Puxador clássico em cômoda" },
                 ].map((post) => (
                   <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" key={post.image} aria-label={post.label}
                     style={{ display: "block", position: "relative", aspectRatio: "1 / 1", overflow: "hidden", background: "#edf1f4" }}>
