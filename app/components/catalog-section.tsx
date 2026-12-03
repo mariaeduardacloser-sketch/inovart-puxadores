@@ -76,7 +76,7 @@ export default function CatalogSection() {
   // Fotos individuais enviadas para public/products.
   const imageFor = (name: string): string | null => {
     const n = name.toLocaleLowerCase("pt-BR");
-    const compactName = n.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+    const compactName = n.replace(/[^a-z0-9]/g, "");
     // Restaura as fotos individuais do catálogo original, sem mexer nas demais associações.
     if (n.includes("sinai") || n.includes("sinnai")) return "https://images.tcdn.com.br/img/img_prod/842372/puxador_para_movel_ponto_sinnai_il808_dourado_fosco_italy_line_13034_3_45a392e9f0ef505cfc7e553e58a2397f.jpg";
     if (compactName.includes("il03") || (compactName.includes("puxadorparamovelalca") && compactName.includes("italyline") && compactName.includes("polido"))) return "https://images.tcdn.com.br/img/img_prod/842372/puxador_para_movel_alca_il03_polido_italy_line_11878_1_40a63dcd879cf47d049e4e7e0d3a43f7.jpg";
