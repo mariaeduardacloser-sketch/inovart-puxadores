@@ -415,7 +415,7 @@ export default function Storefront() {
           <h2>O universo Inovart<br /><em>também está no Instagram.</em></h2>
           <p>Acompanhe novidades, referências e detalhes que inspiram novos projetos.</p>
           <a className="iv-button iv-button-dark" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-            <Instagram size={17} /> @INOVARTEPUXADORES <ArrowUpRight size={15} />
+            <Instagram size={17} /> @INOVARTPUXADORES <ArrowUpRight size={15} />
           </a>
         </div>
         <div className="iv-instagram-feed">
