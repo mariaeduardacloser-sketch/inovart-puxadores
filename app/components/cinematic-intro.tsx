@@ -7,9 +7,10 @@ import styles from "./cinematic-intro.module.css";
 type Props = {
   src?: string;
   poster?: string;
+  mobileSrc?: string;
 };
 
-export default function CinematicIntro({ src, poster }: Props) {
+export default function CinematicIntro({ src, poster, mobileSrc }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -43,7 +44,6 @@ export default function CinematicIntro({ src, poster }: Props) {
       <video
         ref={videoRef}
         className={styles.video}
-        src={src}
         poster={poster}
         autoPlay
         muted
@@ -51,7 +51,10 @@ export default function CinematicIntro({ src, poster }: Props) {
         preload="auto"
         onEnded={finish}
         onError={finish}
-      />
+      >
+        {mobileSrc ? <source media="(max-width: 650px)" src={mobileSrc} type="video/mp4" /> : null}
+        <source src={src} type="video/mp4" />
+      </video>
       <div className={styles.shade} aria-hidden="true" />
       <div className={styles.copy}>
         <p className={styles.eyebrow}>INOVART PUXADORES</p>
