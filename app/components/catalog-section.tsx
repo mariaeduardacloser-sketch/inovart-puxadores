@@ -54,35 +54,35 @@ export default function CatalogSection() {
   }), [items, activeCategory, query]);
 
   const money = (value: number | null) => value == null ? "" : value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  // Fotos originais dos arquivos enviados pela Inovart: atlas 5 x 6.
-  const imageIndexFor = (name: string): number | null => {
+  // Fotos individuais enviadas para public/products.
+  const imageFor = (name: string): string | null => {
     const n = name.toLocaleLowerCase("pt-BR");
-    if (n.includes("clean")) return 14;
-    if (n.includes("aço escovado") || n.includes("aco escovado")) return 1;
-    if (n.includes("cristal")) return 10;
-    if (n.includes("abs")) return 21;
-    if (n.includes("alça") || n.includes("alca") || n.includes("192mm")) return 12;
-    if (n.includes("entrada") || n.includes("chave")) return 19;
-    if (n.includes("esfera") || n.includes("fecho")) return 13;
-    if (n.includes("dobradiça") || n.includes("dobradica")) { if (n.includes("curva")) return 15; if (n.includes("branca")) return 11; return 16; }
-    if (n.includes("cabideiro") || n.includes("gancho")) return 17;
-    if (n.includes("corrediça") || n.includes("corredica")) return 26;
-    if (n.includes("sophia")) return 10;
-    if (n.includes("evidence")) return 12;
-    if (n.includes("colonial") || n.includes("flor rústica") || n.includes("flor rustica")) return 0;
-    if (n.includes("flor de lis")) return 19;
-    if (n.includes("puxador")) return 0;
+    if (n.includes("clean")) return "/products/puxador%20clean%20.WEBP";
+    if (n.includes("aço escovado") || n.includes("aco escovado")) return "/products/puxador%20ac%CC%A7o%20escovado.WEBP";
+    if (n.includes("cristal") || n.includes("sophia")) return "/products/sophia.png";
+    if (n.includes("abs")) return "/products/puxador%20abs.WEBP";
+    if (n.includes("alça") || n.includes("alca") || n.includes("192mm") || n.includes("evidence")) return "/products/puxador%20alc%CC%A7a%20192mm%20dourado.WEBP";
+    if (n.includes("entrada") || n.includes("chave")) return "/products/puxador%20entrada%20chave%20.WEBP";
+    if (n.includes("esfera") || n.includes("fecho")) return "/products/esfera%20vai%20e%20vem%20.WEBP";
+    if (n.includes("dobradiça") || n.includes("dobradica")) {
+      if (n.includes("curva")) return "/products/dobradic%CC%A7a%20super%20curva%2036mm.WEBP";
+      if (n.includes("branca")) return "/products/dobradic%CC%A7a%CC%A7a%20branca%20reta%20baixa%20.WEBP";
+      return "/products/dobradica%20reta%2026mm.WEBP";
+    }
+    if (n.includes("cabideiro") || n.includes("gancho") || n.includes("flor de lis")) return "/products/suporte%20cabideiro%20aberto%20.WEBP";
+    if (n.includes("corrediça") || n.includes("corredica")) return "/products/corredic%CC%A7as.WEBP";
+    if (n.includes("colonial") || n.includes("flor rústica") || n.includes("flor rustica")) return "/products/colonial.png";
+    if (n.includes("puxador")) return "/products/puxador%20clean%20.WEBP";
     return null;
   };
-  const atlasStyle = (index: number): any => ({ backgroundImage: "url(/products/inovart-atlas.webp)", backgroundRepeat: "no-repeat", backgroundSize: "500% 600%", backgroundPosition: ((index % 5) * 25) + "% " + (Math.floor(index / 5) * 20) + "%" });
-  const categoryImageIndex = (category: string): number | null => {
+  const categoryImageFor = (category: string): string | null => {
     const c = category.toLocaleLowerCase("pt-BR");
-    if (c.includes("puxador")) return 22;
-    if (c.includes("kit")) return 23;
-    if (c.includes("ferragem")) return 24;
-    if (c.includes("gancho")) return 25;
-    if (c.includes("corrediça") || c.includes("corredica")) return 26;
-    if (c.includes("dobradiça") || c.includes("dobradica")) return 27;
+    if (c.includes("puxador")) return "/products/puxadores%20.JPG";
+    if (c.includes("kit")) return "/products/kits.JPG";
+    if (c.includes("ferragem")) return "/products/ferragens.WEBP";
+    if (c.includes("gancho")) return "/products/ganchos.WEBP";
+    if (c.includes("corrediça") || c.includes("corredica")) return "/products/corredic%CC%A7as.WEBP";
+    if (c.includes("dobradiça") || c.includes("dobradica")) return "/products/dobradic%CC%A7as.AVIF";
     return null;
   };
 
@@ -91,11 +91,11 @@ export default function CatalogSection() {
     <section className="iv-catalog-section" id="catalogo">
         <style jsx global>{`
           .iv-catalog-contact{cursor:pointer}
-          .iv-category-thumb{display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:7px;border-radius:50%;background-color:#fff;background-size:500% 600%;flex:0 0 28px}
+          .iv-category-thumb{display:inline-block;width:28px;height:28px;object-fit:contain;vertical-align:middle;margin-right:7px;border-radius:50%;background:#fff;flex:0 0 28px}
           .iv-catalog-categories button{display:inline-flex;align-items:center;gap:2px}
-          .iv-catalog-image>div[role=img]{background-color:#fff}
-          .iv-product-modal-photo>div[role=img]{min-height:440px;background-color:#fff}
-          @media(max-width:680px){.iv-product-modal-photo>div[role=img]{min-height:260px}}
+          .iv-catalog-image>img{background-color:#fff;object-fit:contain}
+          .iv-product-modal-photo>img{min-height:440px;background-color:#fff;object-fit:contain}
+          @media(max-width:680px){.iv-product-modal-photo>img{min-height:260px}}
           .iv-product-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(12,20,26,.72);display:grid;place-items:center;padding:22px;backdrop-filter:blur(8px)}
           .iv-product-modal{position:relative;width:min(920px,100%);max-height:min(88vh,820px);overflow:auto;background:#fff;display:grid;grid-template-columns:1fr 1fr;color:#18232b;box-shadow:0 24px 90px #0004}
           .iv-product-modal-close{position:absolute;right:14px;top:10px;z-index:2;width:38px;height:38px;border:0;background:#fff;border-radius:50%;font-size:28px;line-height:1;cursor:pointer}
@@ -133,7 +133,7 @@ export default function CatalogSection() {
           <div className="iv-catalog-categories" role="group" aria-label="Filtrar por categoria">
             {categories.map((category) => (
               <button key={category} type="button" className={activeCategory === category ? "is-active" : ""} onClick={() => setActiveCategory(category)}>
-                {categoryImageIndex(category) !== null ? <span className="iv-category-thumb" style={atlasStyle(categoryImageIndex(category)!)} /> : null}
+                {categoryImageFor(category) ? <img className="iv-category-thumb" src={categoryImageFor(category)!} alt="" /> : null}
                 {category}
                 {category === "Todos" ? <span>{items.length}</span> : <span>{items.filter((item) => item.categories.includes(category)).length}</span>}
               </button>
@@ -146,7 +146,7 @@ export default function CatalogSection() {
           {filtered.map((item) => (
             <article className="iv-catalog-card" key={item.id}>
               <div className="iv-catalog-image" style={{ aspectRatio: "1 / 1", backgroundColor: "#fff" }}>
-                {imageIndexFor(item.name) !== null ? <div role="img" aria-label={item.name} style={{ ...atlasStyle(imageIndexFor(item.name)!), width: "100%", height: "100%" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={27} strokeWidth={1.2} /><span>IMAGEM EM BREVE</span></div>}
+                {imageFor(item.name) ? <img src={imageFor(item.name)!} alt={item.name} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "contain", background: "#fff" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={27} strokeWidth={1.2} /><span>IMAGEM EM BREVE</span></div>}
                 <span className="iv-catalog-category">{item.categories[0]}</span>
               </div>
               <div className="iv-catalog-info">
@@ -174,7 +174,7 @@ export default function CatalogSection() {
             <section className="iv-product-modal" role="dialog" aria-modal="true" aria-label={selectedProduct.name}>
               <button className="iv-product-modal-close" type="button" onClick={() => setSelectedProduct(null)} aria-label="Fechar">×</button>
               <div className="iv-product-modal-photo">
-                {imageIndexFor(selectedProduct.name) !== null ? <div role="img" aria-label={selectedProduct.name} style={{ ...atlasStyle(imageIndexFor(selectedProduct.name)!), width: "100%", height: "100%" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={30}/><span>IMAGEM EM BREVE</span></div>}
+                {imageFor(selectedProduct.name) ? <img src={imageFor(selectedProduct.name)!} alt={selectedProduct.name} style={{ width: "100%", height: "100%", objectFit: "contain", background: "#fff" }} /> : <div className="iv-catalog-placeholder"><PackageOpen size={30}/><span>IMAGEM EM BREVE</span></div>}
               </div>
               <div className="iv-product-modal-content">
                 <span className="iv-kicker">{selectedProduct.categories.join(" · ")}</span>
